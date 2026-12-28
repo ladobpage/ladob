@@ -482,7 +482,7 @@
         dataLancamento: "",
         pais: "CA",
         generos: "Terror, Suspense",
-        duracao: "",
+        duracao: "1h 38m",
         tags: ["Tenso", "Sem lançamento BR"],
         tamanho: "37,78 KB",
         fps: "23.976 fps",
@@ -502,7 +502,7 @@
         dataLancamento: "",
         pais: "JP",
         generos: "Ficção científica, Thriller, Terror",
-        duracao: "",
+        duracao: "1h 22m",
         tags: ["Psicológico", "Festival"],
         tamanho: "39,10 KB",
         fps: "23.976 fps",
@@ -522,7 +522,7 @@
         dataLancamento: "",
         pais: "NZ / UK",
         generos: "Terror, Histórico",
-        duracao: "",
+        duracao: "1h 29m",
         tags: ["Folk Horror", "Sombrio"],
         tamanho: "26,17 KB",
         fps: "23.976 fps",
@@ -542,7 +542,7 @@
         dataLancamento: "",
         pais: "FI",
         generos: "Terror, Comédia, Suspense",
-        duracao: "",
+        duracao: "1h 32m",
         tags: ["Inverno", "Suspense"],
         tamanho: "41,67 KB",
         fps: "23.976 fps",
@@ -562,7 +562,7 @@
         dataLancamento: "",
         pais: "US",
         generos: "Terror, Slasher, Drama",
-        duracao: "",
+        duracao: "1h 23m",
         tags: ["Indie", "Sem lançamento BR"],
         tamanho: "34,67 KB",
         fps: "23.976 fps",
@@ -582,7 +582,7 @@
         dataLancamento: "",
         pais: "JP",
         generos: "Terror, Mistério, Fantasia",
-        duracao: "",
+        duracao: "1h 30m",
         tags: ["J-Horror", "Surreal", "Cult"],
         tamanho: "35,46 KB",
         fps: "23.976 fps",
@@ -602,7 +602,7 @@
         dataLancamento: "",
         pais: "CA",
         generos: "Terror, Sobrenatural",
-        duracao: "",
+        duracao: "1h 33m",
         tags: ["Sobrenatural", "Perturbador"],
         tamanho: "49,80 KB",
         fps: "23.976 fps",
@@ -622,7 +622,7 @@
         dataLancamento: "",
         pais: "US",
         generos: "Terror, Drama",
-        duracao: "",
+        duracao: "1h 40m",
         tags: ["Terror", "Atmosférico"],
         tamanho: "66,30 KB",
         fps: "23.976 fps",
@@ -801,7 +801,7 @@
                     ${escapeHtml(item.titulo)}
                   </h3>
                   <p class="text-xs text-zinc-500">
-                    ${item.ano} • ${escapeHtml(item.release)} • ${escapeHtml(item.tamanho)}
+                    ${item.ano}${item.duracao ? ` • ${escapeHtml(item.duracao)}` : ""} • ${escapeHtml(item.release)} • ${escapeHtml(item.tamanho)}
                   </p>
                   <p class="text-xs text-zinc-400">Direção: ${escapeHtml(item.diretor || "—")}</p>
                   <p class="text-sm text-zinc-300 leading-relaxed synopsis-card">${escapeHtml(item.sinopse)}</p>

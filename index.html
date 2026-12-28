@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lado B — Legendas PT-BR &amp; Cinema de Gênero</title>
+  <meta name="description" content="Curadoria independente de terror, suspense e filmes fora do circuito comercial com legendas em PT-BR." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cinema: {
+              bg: '#07080a',
+              surface: '#101216',
+              card: '#15181e',
+              hover: '#1c2029',
+              border: '#252a34',
+              crimson: '#dc2626',
+              crimsonHover: '#ef4444',
+              gold: '#f59e0b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #07080a;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(220, 38, 38, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(120, 12, 18, 0.16), transparent 40%);
+      color: #f5f5f7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07080a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252a34;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a4152;
+    }
+
+    /* Proporção 2:3 para pôsteres */
+    .poster-ratio {
+      aspect-ratio: 2 / 3;
+    }
+
+    /* Arte fallback atmosférica escura/carmesim */
+    .poster-fallback {
+      background: linear-gradient(160deg, #1b0a0d 0%, #0b0c10 55%, #060709 100%);
+      position: relative;
+    }
+    .poster-fallback::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 25%, rgba(220, 38, 38, 0.24), transparent 55%);
+      pointer-events: none;
+    }
+
+    /* Animação do modal */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-animate {
+      animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-red-600/30 selection:text-red-200">
+
+  <!-- =========================================================
+       1. HEADER FIXO
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-cinema-bg/90 backdrop-blur-md border-b border-cinema-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- Marca Lado B -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <span class="inline-flex items-center justify-center bg-cinema-crimson text-white font-black text-sm tracking-wider px-2.5 py-1 rounded shadow-[0_0_18px_rgba(220,38,38,0.45)] group-hover:bg-cinema-crimsonHover transition">
+          B
+        </span>
+        <span class="text-lg sm:text-xl font-extrabold tracking-wider uppercase text-white">
+          LADO B
+        </span>
+        <span class="hidden sm:inline-block text-[11px] font-semibold tracking-widest uppercase text-zinc-500 border-l border-cinema-border pl-2.5">
+          LEGENDAS PT-BR
+        </span>
+      </a>
+
+      <!-- Ação -->
+      <a
+        href="https://t.me/SEU_CANAL_OU_GRUPO"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-200 border border-cinema-border hover:border-cinema-crimson hover:bg-red-600/10 hover:text-white transition"
+      >
+        <svg class="w-4 h-4 text-cinema-crimsonHover" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>Comunidade Telegram</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. SEÇÃO HERO, BUSCA, ORDENAÇÃO, ALTERNADOR E FILTROS
+       ========================================================= -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-10 pb-6">
+    <!-- Eyebrow -->
+    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-cinema-crimsonHover mb-3">
+      <span class="w-2 h-2 rounded-full bg-cinema-crimson shadow-[0_0_10px_#dc2626]"></span>
+      SHUDDER • SCREAMBOX • A24 • NEON • BLUMHOUSE • FESTIVAIS
+    </div>
+
+    <!-- Título e descrição -->
+    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08] text-white max-w-4xl mb-3">
+      Cinema de gênero que não chegou no Brasil — com legenda PT-BR.
+    </h1>
+    <p class="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed mb-7">
+      Curadoria independente de terror, suspense e filmes fora do circuito comercial (Fantasia, Sitges, Screamfest, TIFF, SXSW, Sundance, A24, NEON e Blumhouse). Apenas arquivos de legenda revisados e sincronizados.
+    </p>
+
+    <!-- Barra de Busca + Ordenação + Alternador Grade/Tabela -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+      <!-- Busca -->
+      <div class="relative flex-1 max-w-xl">
+        <svg class="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar por título, ano, festival, estúdio ou tag..."
+          class="w-full bg-cinema-surface border border-cinema-border rounded-lg pl-11 pr-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-cinema-crimson focus:ring-2 focus:ring-red-600/20 transition"
+        />
+      </div>
+
+      <!-- Ordenação e View Toggle -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <select
+          id="sortSelect"
+          aria-label="Ordenar legendas"
+          class="bg-cinema-surface border border-cinema-border rounded-lg px-3 py-2.5 text-xs sm:text-sm font-medium text-zinc-200 focus:outline-none focus:border-cinema-crimson cursor-pointer"
+        >
+          <option value="recentes">Mais recentes</option>
+          <option value="titulo">Título A-Z</option>
+          <option value="ano">Ano</option>
+          <option value="nota">Maior nota</option>
+        </select>
+
+        <!-- Alternador Grade / Tabela -->
+        <div class="inline-flex bg-cinema-surface border border-cinema-border rounded-lg p-1" role="group" aria-label="Alternar visualização">
+          <button
+            type="button"
+            id="btnGrid"
+            class="px-3 py-1.5 rounded-md text-xs font-bold transition bg-cinema-crimson text-white shadow-sm"
+          >
+            Grade
+          </button>
+          <button
+            type="button"
+            id="btnTable"
+            class="px-3 py-1.5 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white"
+          >
+            Tabela
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtros Organizados por Grupos -->
+    <div id="filterPills" role="group" aria-label="Filtrar por circuito, festival ou estúdio" class="bg-cinema-surface/60 border border-cinema-border rounded-xl p-3.5 sm:p-4 flex flex-col gap-3">
+      <!-- Topo: Todos + Streaming & VOD -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]" data-filter="todos">
+          Todos
+        </button>
+
+        <span class="hidden sm:inline-block h-4 w-px bg-cinema-border mx-1"></span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mr-0.5">Streaming &amp; VOD:</span>
+
+        <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Shudder">
+          Shudder
+        </button>
+        <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Screambox">
+          Screambox
+        </button>
+        <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="VOD">
+          VOD
+        </button>
+      </div>
+
+      <!-- Linha 2: Festivais & Estúdios/Cult -->
+      <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4 pt-2.5 border-t border-cinema-border/70">
+        <!-- Festivais -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Festivais:</span>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Fantasia">
+            Fantasia
+          </button>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Sitges">
+            Sitges
+          </button>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Screamfest">
+            Screamfest
+          </button>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="TIFF">
+            TIFF
+          </button>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="SXSW">
+            SXSW
+          </button>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Sundance">
+            Sundance
+          </button>
+        </div>
+
+        <span class="hidden lg:inline-block h-4 w-px bg-cinema-border"></span>
+
+        <!-- Estúdios & Cult -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Estúdios &amp; Cult:</span>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Blumhouse">
+            Blumhouse
+          </button>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="A24">
+            A24
+          </button>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="NEON">
+            NEON
+          </button>
+          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Cult">
+            Cult
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3 & 4. GRADE DE PÔSTERES E TABELA TÉCNICA
+       ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-2 pb-16">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 mb-5">
+      <div class="flex items-center gap-2">
+        <span id="resultsCount">Carregando acervo...</span>
+        <button
+          type="button"
+          id="clearFilterBtn"
+          class="hidden text-[11px] font-semibold text-cinema-crimsonHover hover:underline"
+        >
+          (Limpar filtro)
+        </button>
+      </div>
+      <span>Sem hospedagem de vídeo • Apenas legendas (.zip/.srt)</span>
+    </div>
+
+    <!-- Grade de Pôsteres -->
+    <div id="gridView" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+
+    <!-- Tabela Técnica -->
+    <div id="tableView" class="hidden bg-cinema-surface border border-cinema-border rounded-xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[740px] text-sm">
+          <thead>
+            <tr class="bg-cinema-card border-b border-cinema-border text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              <th class="px-4 py-3.5">Título</th>
+              <th class="px-3 py-3.5">Ano</th>
+              <th class="px-3 py-3.5">Circuitos / Selos</th>
+              <th class="px-3 py-3.5">Release / FPS</th>
+              <th class="px-3 py-3.5">Tamanho</th>
+              <th class="px-4 py-3.5 text-right">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-cinema-border/70"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Estado Vazio -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-xl border border-dashed border-cinema-border bg-cinema-surface/40">
+      <p class="text-sm font-semibold text-zinc-300">Nenhum filme encontrado para esse filtro ou busca.</p>
+      <p class="text-xs text-zinc-500 mt-1">Tente limpar a busca ou escolher outro circuito, festival ou estúdio.</p>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       5. MODAL DE DETALHES
+       ========================================================= -->
+  <div
+    id="modalBackdrop"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-animate relative w-full max-w-3xl bg-cinema-surface border border-cinema-border rounded-xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[90vh]">
+      <!-- Botão Fechar -->
+      <button
+        type="button"
+        id="modalClose"
+        aria-label="Fechar detalhes"
+        class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-cinema-bg/85 border border-cinema-border text-zinc-200 hover:text-white hover:border-cinema-crimson transition flex items-center justify-center text-sm"
+      >
+        ✕
+      </button>
+
+      <!-- Pôster no Modal -->
+      <div id="modalPoster" class="md:col-span-5 bg-cinema-bg min-h-[220px] md:min-h-[380px] overflow-hidden"></div>
+
+      <!-- Conteúdo do Modal -->
+      <div class="md:col-span-7 p-6 flex flex-col gap-4 overflow-y-auto">
+        <div>
+          <h2 id="modalTitle" class="text-2xl font-black text-white leading-tight pr-8"></h2>
+          <p id="modalSub" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
+        </div>
+
+        <!-- Selos Clicáveis (Circuitos, Festivais e Estúdios) -->
+        <div id="modalSelos" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Tags de Clima -->
+        <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+
+        <p id="modalSynopsis" class="text-sm text-zinc-300 leading-relaxed"></p>
+
+        <!-- Grade Técnica -->
+        <div id="modalTech" class="grid grid-cols-2 gap-3 bg-cinema-card border border-cinema-border rounded-lg p-3.5 text-xs"></div>
+
+        <!-- Ações -->
+        <div id="modalActions" class="flex flex-wrap items-center gap-2.5 mt-auto pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de aviso (sem alert) -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-lg bg-cinema-card border border-cinema-crimson/60 text-xs font-semibold text-white shadow-2xl"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- =========================================================
+       7. RODAPÉ
+       ========================================================= -->
+  <footer class="border-t border-cinema-border bg-cinema-surface/40 px-4 sm:px-6 py-7 text-center text-xs text-zinc-500">
+    <p>
+      <strong class="text-zinc-300">Lado B</strong> — Acervo independente de legendas PT-BR. Não hospedamos filmes, torrents ou arquivos de vídeo.
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       6. DADOS DOS 8 FILMES E LÓGICA INTERATIVA
+       ========================================================= -->
+  <script>
+    // Cada filme pode combinar múltiplos selos (Shudder, Screambox, VOD, Fantasia, Sitges, Screamfest, TIFF, SXSW, Sundance, Blumhouse, A24, NEON, Cult)
+    const LEGENDAS = [
+      {
+        titulo: "Split Rock",
+        ano: 2026,
+        circuito: "Shudder",
+        selos: ["Shudder", "VOD", "Fantasia"],
+        nota: "",
+        tags: ["Tenso", "Sem lançamento BR"],
+        tamanho: "37,78 KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "Adicione aqui a sinopse em português do filme. Você também pode colar o link direto da capa no campo 'poster'.",
+        poster: "",
+        arquivo: "legendas/Split.Rock.2026.PT-BR.zip",
+        refUrl: "https://www.themoviedb.org/movie/1517753-split-rock",
+        refLabel: "Ver no TMDb"
+      },
+      {
+        titulo: "New Group",
+        ano: 2025,
+        circuito: "Sitges",
+        selos: ["Sitges", "TIFF", "VOD"],
+        nota: "",
+        tags: ["Psicológico", "Festival"],
+        tamanho: "39,10 KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "Adicione aqui a sinopse em português do filme. Você também pode colar o link direto da capa no campo 'poster'.",
+        poster: "",
+        arquivo: "legendas/New.Group.2025.PT-BR.zip",
+        refUrl: "https://www.themoviedb.org/movie/1494715-new-group",
+        refLabel: "Ver no TMDb"
+      },
+      {
+        titulo: "Mārama",
+        ano: 2026,
+        circuito: "Shudder",
+        selos: ["Shudder", "Sundance", "Sitges"],
+        nota: "",
+        tags: ["Folk Horror", "Sombrio"],
+        tamanho: "26,17 KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "Adicione aqui a sinopse em português do filme. Você também pode colar o link direto da capa no campo 'poster'.",
+        poster: "",
+        arquivo: "legendas/Marama.2026.PT-BR.zip",
+        refUrl: "https://www.themoviedb.org/movie/1364953-marama?language=pt-BR",
+        refLabel: "Ver no TMDb"
+      },
+      {
+        titulo: "Red Snow",
+        ano: 2026,
+        circuito: "SXSW",
+        selos: ["VOD", "SXSW", "Fantasia"],
+        nota: "",
+        tags: ["Inverno", "Suspense"],
+        tamanho: "41,67 KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "Adicione aqui a sinopse em português do filme. Você também pode colar o link direto da capa no campo 'poster'.",
+        poster: "",
+        arquivo: "legendas/Red.Snow.2026.PT-BR.zip",
+        refUrl: "https://www.themoviedb.org/movie/1015887-punaista-lunta",
+        refLabel: "Ver no TMDb"
+      },
+      {
+        titulo: "Hollywoods",
+        ano: 2026,
+        circuito: "VOD",
+        selos: ["VOD", "Sundance"],
+        nota: "",
+        tags: ["Indie", "Sem lançamento BR"],
+        tamanho: "34,67 KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "Adicione aqui a sinopse em português do filme. Você também pode colar o link direto da capa no campo 'poster'.",
+        poster: "",
+        arquivo: "legendas/Hollywoods.2026.PT-BR.zip",
+        refUrl: "https://www.imdb.com/pt/title/tt34238476/",
+        refLabel: "Ver no IMDb"
+      },
+      {
+        titulo: "Spiral (Uzumaki)",
+        ano: 2000,
+        circuito: "Cult",
+        selos: ["Cult", "Fantasia"],
+        nota: "",
+        tags: ["J-Horror", "Surreal", "Cult"],
+        tamanho: "35,46 KB",
+        fps: "23.976 fps",
+        release: "BluRay",
+        status: "Revisada PT-BR",
+        sinopse: "Adicione aqui a sinopse em português do filme. Você também pode colar o link direto da capa no campo 'poster'.",
+        poster: "",
+        arquivo: "legendas/Spiral.Uzumaki.2000.PT-BR.zip",
+        refUrl: "https://www.themoviedb.org/movie/11366?language=pt-BR",
+        refLabel: "Ver no TMDb"
+      },
+      {
+        titulo: "Unholy Night",
+        ano: 2026,
+        circuito: "Screambox",
+        selos: ["Screambox", "Screamfest", "VOD"],
+        nota: "",
+        tags: ["Sobrenatural", "Perturbador"],
+        tamanho: "49,80 KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "Adicione aqui a sinopse em português do filme. Você também pode colar o link direto da capa no campo 'poster'.",
+        poster: "",
+        arquivo: "legendas/Unholy.Night.2026.PT-BR.zip",
+        refUrl: "https://www.themoviedb.org/movie/1629109-unholy-night",
+        refLabel: "Ver no TMDb"
+      },
+      {
+        titulo: "The Dead Place",
+        ano: 2026,
+        circuito: "Screambox",
+        selos: ["Screambox", "VOD", "Screamfest"],
+        nota: "",
+        tags: ["Terror", "Atmosférico"],
+        tamanho: "66,30 KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "Adicione aqui a sinopse em português do filme. Você também pode colar o link direto da capa no campo 'poster'.",
+        poster: "",
+        arquivo: "legendas/The.Dead.Place.2026.PT-BR.zip",
+        refUrl: "https://www.themoviedb.org/movie/1359353-the-dead-place?language=pt-MZ",
+        refLabel: "Ver no TMDb"
+      }
+    ];
+
+    let activeFilter = "todos";
+    let currentView = "grid";
+
+    const gridView = document.getElementById("gridView");
+    const tableView = document.getElementById("tableView");
+    const tableBody = document.getElementById("tableBody");
+    const emptyState = document.getElementById("emptyState");
+    const resultsCount = document.getElementById("resultsCount");
+    const clearFilterBtn = document.getElementById("clearFilterBtn");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const btnGrid = document.getElementById("btnGrid");
+    const btnTable = document.getElementById("btnTable");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const toast = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function setFilter(filterValue) {
+      activeFilter = filterValue;
+      document.querySelectorAll(".pill").forEach((b) => {
+        const isTarget = b.dataset.filter === filterValue;
+        if (isTarget) {
+          b.className =
+            filterValue === "todos"
+              ? "pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]"
+              : "pill px-3 py-1 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]";
+        } else {
+          b.className =
+            b.dataset.filter === "todos"
+              ? "pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white"
+              : "pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white";
+        }
+      });
+
+      if (activeFilter !== "todos") {
+        clearFilterBtn.classList.remove("hidden");
+      } else {
+        clearFilterBtn.classList.add("hidden");
+      }
+
+      render();
+    }
+
+    function posterMarkup(item) {
+      if (item.poster && item.poster.trim() !== "") {
+        return `<img src="${escapeHtml(item.poster)}" alt="Pôster de ${escapeHtml(item.titulo)}" loading="lazy" class="w-full h-full object-cover" />`;
+      }
+      const primarySelo = (item.selos && item.selos[0]) || item.circuito || "";
+      return `
+        <div class="poster-fallback w-full h-full flex flex-col justify-end p-4 sm:p-5">
+          <div class="relative text-lg sm:text-xl font-black uppercase leading-tight tracking-tight text-white mb-1">
+            ${escapeHtml(item.titulo)}
+          </div>
+          <div class="relative text-xs font-bold text-cinema-crimsonHover tracking-wider uppercase">
+            ${item.ano} • ${escapeHtml(primarySelo)}
+          </div>
+        </div>
+      `;
+    }
+
+    function getFiltered() {
+      const q = searchInput.value.trim().toLowerCase();
+      const sortBy = sortSelect.value;
+
+      const list = LEGENDAS.filter((item) => {
+        const selos = item.selos || [item.circuito];
+        const matchFilter =
+          activeFilter === "todos" ||
+          item.circuito === activeFilter ||
+          selos.includes(activeFilter);
+
+        const matchQuery =
+          !q ||
+          item.titulo.toLowerCase().includes(q) ||
+          String(item.ano).includes(q) ||
+          item.circuito.toLowerCase().includes(q) ||
+          selos.some((s) => s.toLowerCase().includes(q)) ||
+          item.tags.some((t) => t.toLowerCase().includes(q));
+
+        return matchFilter && matchQuery;
+      });
+
+      if (sortBy === "titulo") {
+        list.sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+      } else if (sortBy === "ano") {
+        list.sort((a, b) => b.ano - a.ano);
+      } else if (sortBy === "nota") {
+        list.sort((a, b) => (parseFloat(b.nota) || 0) - (parseFloat(a.nota) || 0));
+      }
+
+      return list;
+    }
+
+    function render() {
+      const items = getFiltered();
+      const filterSuffix = activeFilter !== "todos" ? ` em "${activeFilter}"` : "";
+      resultsCount.textContent = `${items.length} ${items.length === 1 ? "legenda disponível" : "legendas disponíveis"}${filterSuffix}`;
+
+      if (items.length === 0) {
+        gridView.classList.add("hidden");
+        tableView.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      if (currentView === "grid") {
+        gridView.classList.remove("hidden");
+        tableView.classList.add("hidden");
+        gridView.innerHTML = items
+          .map((item) => {
+            const idx = LEGENDAS.indexOf(item);
+            const selos = item.selos || [item.circuito];
+            const topSelos = selos.slice(0, 2);
+            return `
+              <article
+                data-idx="${idx}"
+                tabindex="0"
+                role="button"
+                aria-label="Abrir detalhes de ${escapeHtml(item.titulo)}"
+                class="group bg-cinema-card border border-cinema-border hover:border-cinema-crimson rounded-lg overflow-hidden cursor-pointer flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(220,38,38,0.2)]"
+              >
+                <div class="relative poster-ratio bg-[#0c0d11] overflow-hidden">
+                  <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
+                    ${posterMarkup(item)}
+                  </div>
+                  <!-- Badges de canto -->
+                  <div class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1 z-10">
+                    <span class="inline-block text-[10px] font-extrabold tracking-wider uppercase px-2 py-0.5 rounded bg-cinema-crimson text-white shadow">
+                      PT-BR
+                    </span>
+                    ${topSelos
+                      .map(
+                        (selo) => `
+                          <button
+                            type="button"
+                            data-selo-filter="${escapeHtml(selo)}"
+                            class="inline-block text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-cinema-bg/85 border border-white/15 hover:border-cinema-crimson text-zinc-200 backdrop-blur-sm transition"
+                          >
+                            ${escapeHtml(selo)}
+                          </button>
+                        `
+                      )
+                      .join("")}
+                  </div>
+                  ${
+                    item.nota
+                      ? `<span class="absolute top-2.5 right-2.5 z-10 bg-cinema-bg/90 border border-amber-500/50 text-cinema-gold text-[11px] font-extrabold px-2 py-0.5 rounded backdrop-blur-sm">★ ${escapeHtml(item.nota)}</span>`
+                      : ""
+                  }
+                </div>
+
+                <div class="p-3.5 flex flex-col gap-1.5 flex-1">
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-cinema-crimsonHover transition-colors truncate">
+                    ${escapeHtml(item.titulo)}
+                  </h3>
+                  <p class="text-xs text-zinc-500">
+                    ${item.ano} • ${escapeHtml(item.release)} • ${escapeHtml(item.tamanho)}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
+                    ${item.tags
+                      .slice(0, 2)
+                      .map(
+                        (t) =>
+                          `<span class="text-[11px] text-zinc-300 bg-white/5 border border-cinema-border px-2 py-0.5 rounded">${escapeHtml(t)}</span>`
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      } else {
+        gridView.classList.add("hidden");
+        tableView.classList.remove("hidden");
+        tableBody.innerHTML = items
+          .map((item) => {
+            const idx = LEGENDAS.indexOf(item);
+            const selos = item.selos || [item.circuito];
+            return `
+              <tr data-idx="${idx}" class="hover:bg-red-600/5 transition-colors cursor-pointer">
+                <td class="px-4 py-3.5 font-bold text-white">${escapeHtml(item.titulo)}</td>
+                <td class="px-3 py-3.5 text-zinc-300 font-mono text-xs">${item.ano}</td>
+                <td class="px-3 py-3.5">
+                  <div class="flex flex-wrap gap-1">
+                    ${selos
+                      .map(
+                        (selo) => `
+                          <button
+                            type="button"
+                            data-selo-filter="${escapeHtml(selo)}"
+                            class="text-[11px] font-semibold px-2 py-0.5 rounded bg-cinema-bg border border-cinema-border hover:border-cinema-crimson text-zinc-300 transition"
+                          >
+                            ${escapeHtml(selo)}
+                          </button>
+                        `
+                      )
+                      .join("")}
+                  </div>
+                </td>
+                <td class="px-3 py-3.5 text-zinc-300 text-xs font-mono">${escapeHtml(item.release)} / ${escapeHtml(item.fps)}</td>
+                <td class="px-3 py-3.5 text-zinc-400 text-xs font-mono">${escapeHtml(item.tamanho)}</td>
+                <td class="px-4 py-3.5 text-right">
+                  <a
+                    href="${escapeHtml(item.arquivo)}"
+                    download
+                    onclick="event.stopPropagation(); showToast('Download iniciado: ${escapeHtml(item.titulo)} (.zip)');"
+                    class="inline-block bg-cinema-crimson hover:bg-cinema-crimsonHover text-white text-xs font-bold px-3 py-1.5 rounded-md transition"
+                  >
+                    Baixar .zip
+                  </a>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function openModal(item) {
+      const selos = item.selos || [item.circuito];
+      document.getElementById("modalPoster").innerHTML = posterMarkup(item);
+      document.getElementById("modalTitle").textContent = item.titulo;
+      document.getElementById("modalSub").textContent = `${item.ano} • ${selos.join(" • ")}${item.nota ? ` • ★ ${item.nota}` : ""}`;
+
+      document.getElementById("modalSelos").innerHTML = selos
+        .map(
+          (selo) => `
+            <button
+              type="button"
+              data-modal-selo="${escapeHtml(selo)}"
+              class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-red-600/15 border border-cinema-crimson/50 text-red-200 hover:bg-cinema-crimson hover:text-white transition"
+            >
+              ${escapeHtml(selo)}
+            </button>
+          `
+        )
+        .join("");
+
+      document.getElementById("modalTags").innerHTML = item.tags
+        .map(
+          (t) =>
+            `<span class="text-xs text-zinc-300 bg-white/5 border border-cinema-border px-2.5 py-0.5 rounded">${escapeHtml(t)}</span>`
+        )
+        .join("");
+      document.getElementById("modalSynopsis").textContent = item.sinopse;
+      document.getElementById("modalTech").innerHTML = `
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-zinc-500">Release</div>
+          <div class="font-semibold text-zinc-100 mt-0.5">${escapeHtml(item.release)}</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-zinc-500">FPS</div>
+          <div class="font-semibold text-zinc-100 mt-0.5">${escapeHtml(item.fps)}</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-zinc-500">Tamanho</div>
+          <div class="font-semibold text-zinc-100 mt-0.5">${escapeHtml(item.tamanho)}</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-zinc-500">Status</div>
+          <div class="font-semibold text-emerald-400 mt-0.5">${escapeHtml(item.status)}</div>
+        </div>
+      `;
+      document.getElementById("modalActions").innerHTML = `
+        <a
+          href="${escapeHtml(item.arquivo)}"
+          download
+          onclick="showToast('Download iniciado: ${escapeHtml(item.titulo)} (.zip)');"
+          class="inline-flex items-center justify-center gap-2 bg-cinema-crimson hover:bg-cinema-crimsonHover text-white font-bold text-sm px-5 py-2.5 rounded-lg transition shadow-[0_0_20px_rgba(220,38,38,0.28)]"
+        >
+          Baixar legenda (.zip)
+        </a>
+        <a
+          href="${escapeHtml(item.refUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-semibold text-zinc-200 border border-cinema-border hover:border-cinema-crimson hover:bg-red-600/10 transition"
+        >
+          ${escapeHtml(item.refLabel)}
+        </a>
+      `;
+
+      modalBackdrop.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    // Event Listeners
+    document.addEventListener("click", (e) => {
+      // Clique em selo dentro do modal fecha o modal e filtra
+      const modalSeloBtn = e.target.closest("[data-modal-selo]");
+      if (modalSeloBtn) {
+        const target = modalSeloBtn.dataset.modalSelo;
+        closeModal();
+        setFilter(target);
+        return;
+      }
+
+      // Clique em badge de selo no card/tabela filtra sem abrir modal
+      const seloBtn = e.target.closest("[data-selo-filter]");
+      if (seloBtn) {
+        e.stopPropagation();
+        setFilter(seloBtn.dataset.seloFilter);
+        return;
+      }
+
+      const card = e.target.closest("[data-idx]");
+      if (card) {
+        openModal(LEGENDAS[Number(card.dataset.idx)]);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modalBackdrop.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setFilter(btn.dataset.filter);
+      });
+    });
+
+    clearFilterBtn.addEventListener("click", () => setFilter("todos"));
+
+    btnGrid.addEventListener("click", () => {
+      currentView = "grid";
+      btnGrid.className = "px-3 py-1.5 rounded-md text-xs font-bold transition bg-cinema-crimson text-white shadow-sm";
+      btnTable.className = "px-3 py-1.5 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white";
+      render();
+    });
+
+    btnTable.addEventListener("click", () => {
+      currentView = "table";
+      btnTable.className = "px-3 py-1.5 rounded-md text-xs font-bold transition bg-cinema-crimson text-white shadow-sm";
+      btnGrid.className = "px-3 py-1.5 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white";
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    sortSelect.addEventListener("change", render);
+
+    // Renderização inicial
+    render();
+  </script>
+</body>
+</html>

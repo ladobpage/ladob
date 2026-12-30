@@ -39,9 +39,7 @@
   </script>
 
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: #07080a;
@@ -52,28 +50,13 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
-    /* Scrollbar discreta */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #07080a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #252a34;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3a4152;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #07080a; }
+    ::-webkit-scrollbar-thumb { background: #252a34; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a4152; }
 
-    /* Proporção 2:3 para pôsteres */
-    .poster-ratio {
-      aspect-ratio: 2 / 3;
-    }
+    .poster-ratio { aspect-ratio: 2 / 3; }
 
-    /* Arte fallback atmosférica escura/carmesim */
     .poster-fallback {
       background: linear-gradient(160deg, #1b0a0d 0%, #0b0c10 55%, #060709 100%);
       position: relative;
@@ -86,25 +69,16 @@
       pointer-events: none;
     }
 
-    /* Animação do modal */
     @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .modal-animate {
-      animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .modal-animate { animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .hidden { display: none !important; }
     #modalPoster { align-self: stretch; }
     #modalPoster img { width:100%; height:100%; max-height:80vh; object-fit:contain; }
-    #gridView article { border-radius: 12px; }
+    #gridView article { border-radius: 14px; }
     #gridView article h3 { white-space: normal; }
     .synopsis-card { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
     @media (max-width: 640px) {
@@ -113,7 +87,7 @@
       #modalPoster { max-height: 38vh; min-height: 0; }
       #modalPoster img { max-height: 38vh; }
     }
-  
+
     .curation {border:1px solid #30343e;border-radius:12px;background:#101216;padding:14px 18px;color:#d4d4d8}
     .curation summary {cursor:pointer;font-weight:700;color:#f4f4f5;line-height:1.5}
     .curation-content {max-width:850px;font-size:.92rem;line-height:1.65}
@@ -123,7 +97,6 @@
     .filter-group strong {display:block;font-size:.8rem;color:#a1a1aa;margin-bottom:6px}
     .filter-group>div {display:flex;flex-wrap:wrap;gap:6px}
     .filter-groups .pill {border:1px solid #343843;border-radius:999px;padding:6px 12px;font-size:.75rem;cursor:pointer}
-    #gridView article {border-radius:14px}
     #gridView article .synopsis-card {display:block;-webkit-line-clamp:unset;overflow:visible}
     #gridView article .poster-ratio img {object-fit:cover}
     :focus-visible {outline:2px solid #ef4444;outline-offset:3px}
@@ -131,18 +104,14 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-red-600/30 selection:text-red-200">
 
-  <!-- =========================================================
-       1. HEADER FIXO
-       ========================================================= -->
+  <!-- HEADER FIXO -->
   <header class="sticky top-0 z-50 bg-cinema-bg/90 backdrop-blur-md border-b border-cinema-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-      <!-- Marca Lado B: imagem incorporada -->
       <a href="#" class="flex items-center gap-3" aria-label="Lado B — início">
         <img src="data:image/webp;base64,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" alt="Lado B — Cinema de Gênero, Legendas PT-BR" width="68" height="68" style="border-radius:8px;object-fit:contain">
         <span class="font-extrabold tracking-wider text-white">LADO B <span class="block text-xs text-zinc-400">LEGENDAS PT-BR</span></span>
       </a>
 
-      <!-- Ação -->
       <a
         href="https://t.me/SEU_CANAL_OU_GRUPO"
         target="_blank"
@@ -157,9 +126,7 @@
     </div>
   </header>
 
-  <!-- =========================================================
-       2. SEÇÃO HERO, BUSCA, ORDENAÇÃO, ALTERNADOR E FILTROS
-       ========================================================= -->
+  <!-- HERO, BUSCA, ORDENAÇÃO E FILTROS -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-10 pb-6">
     <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-cinema-crimsonHover mb-3">
       <span class="w-2 h-2 rounded-full bg-cinema-crimson"></span> ACERVO LADO B · LEGENDAS PT-BR
@@ -174,9 +141,8 @@
       <h2>Plataformas e distribuidoras de referência</h2><p>Shudder, Screambox, VOD e lançamentos digitais, A24, NEON, Blumhouse, IFC Films / IFC Midnight, Magnet Releasing, RLJE Films, XYZ Films, Dark Sky Films, Well Go USA, Epic Pictures / Dread, Bloody Disgusting e Tubi.</p>
       <h2>Festivais de referência</h2><p>Fantasia, Sitges, Screamfest, TIFF – Midnight Madness, SXSW – Midnighters, Sundance, Fantastic Fest, FrightFest, Overlook Film Festival, Beyond Fest, Brussels International Fantastic Film Festival, Tribeca e BFI London Film Festival – Cult.</p>
       <p class="muted">As referências orientam a pesquisa editorial e não indicam afiliação, patrocínio ou participação de todos os títulos nesses circuitos. O Lado B disponibiliza apenas arquivos de legenda, não vídeos ou torrents.</p></div></details>
-    <!-- Barra de Busca + Ordenação + Alternador Grade/Tabela -->
+
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
-      <!-- Busca -->
       <div class="relative flex-1 max-w-xl">
         <svg class="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
@@ -190,7 +156,6 @@
         />
       </div>
 
-      <!-- Ordenação e View Toggle -->
       <div class="flex flex-wrap items-center gap-2.5">
         <select
           id="sortSelect"
@@ -200,10 +165,9 @@
           <option value="recentes">Mais recentes</option>
           <option value="titulo">Título A-Z</option>
           <option value="ano">Ano</option>
-          
+          <option value="nota">Maior aprovação (%)</option>
         </select>
 
-        <!-- Alternador Grade / Tabela -->
         <div class="inline-flex bg-cinema-surface border border-cinema-border rounded-lg p-1" role="group" aria-label="Alternar visualização">
           <button
             type="button"
@@ -226,9 +190,7 @@
     <details class="curation" id="filterPanel"><summary>Explorar por circuito, festival ou gênero</summary><div id="filterPills" role="group" aria-label="Filtros do acervo" class="filter-groups"></div></details>
   </section>
 
-  <!-- =========================================================
-       3 & 4. GRADE DE PÔSTERES E TABELA TÉCNICA
-       ========================================================= -->
+  <!-- GRADE E TABELA -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-2 pb-16">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 mb-5">
       <div class="flex items-center gap-2">
@@ -244,17 +206,17 @@
       <span>Sem hospedagem de vídeo • Apenas legendas (.zip/.srt)</span>
     </div>
 
-    <!-- Grade de Pôsteres -->
     <div id="gridView" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
 
-    <!-- Tabela Técnica -->
     <div id="tableView" class="hidden bg-cinema-surface border border-cinema-border rounded-xl overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[740px] text-sm">
+        <table class="w-full text-left border-collapse min-w-[820px] text-sm">
           <thead>
             <tr class="bg-cinema-card border-b border-cinema-border text-[11px] font-bold uppercase tracking-wider text-zinc-400">
               <th class="px-4 py-3.5">Título</th>
               <th class="px-3 py-3.5">Ano</th>
+              <th class="px-3 py-3.5">Duração</th>
+              <th class="px-3 py-3.5">Aprovação</th>
               <th class="px-3 py-3.5">Circuitos / Selos</th>
               <th class="px-3 py-3.5">Release / FPS</th>
               <th class="px-3 py-3.5">Tamanho</th>
@@ -266,16 +228,13 @@
       </div>
     </div>
 
-    <!-- Estado Vazio -->
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-xl border border-dashed border-cinema-border bg-cinema-surface/40">
       <p class="text-sm font-semibold text-zinc-300">Nenhuma legenda encontrada.</p>
       <p class="text-xs text-zinc-500 mt-1">Tente outro termo de busca ou limpe os filtros para explorar todo o acervo.</p>
     </div>
   </main>
 
-  <!-- =========================================================
-       5. MODAL DE DETALHES
-       ========================================================= -->
+  <!-- MODAL DE DETALHES -->
   <div
     id="modalBackdrop"
     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
@@ -284,7 +243,6 @@
     aria-labelledby="modalTitle"
   >
     <div class="modal-animate relative w-full max-w-3xl bg-cinema-surface border border-cinema-border rounded-xl overflow-y-auto shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[90vh]">
-      <!-- Botão Fechar -->
       <button
         type="button"
         id="modalClose"
@@ -294,34 +252,24 @@
         ✕
       </button>
 
-      <!-- Pôster no Modal -->
       <div id="modalPoster" class="md:col-span-5 bg-cinema-bg min-h-[220px] md:min-h-[380px] overflow-hidden"></div>
 
-      <!-- Conteúdo do Modal -->
       <div class="md:col-span-7 p-6 flex flex-col gap-4 overflow-y-auto">
         <div>
           <h2 id="modalTitle" class="text-2xl font-black text-white leading-tight pr-8"></h2>
           <p id="modalSub" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
         </div>
 
-        <!-- Selos Clicáveis (Circuitos, Festivais e Estúdios) -->
         <div id="modalSelos" class="flex flex-wrap gap-1.5"></div>
-
-        <!-- Tags de Clima -->
         <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
-
         <p id="modalSynopsis" class="text-sm text-zinc-300 leading-relaxed"></p>
-
-        <!-- Grade Técnica -->
-        <div id="modalTech" class="grid grid-cols-2 gap-3 bg-cinema-card border border-cinema-border rounded-lg p-3.5 text-xs"></div>
-
-        <!-- Ações -->
+        <div id="modalTech" class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-cinema-card border border-cinema-border rounded-lg p-3.5 text-xs"></div>
         <div id="modalActions" class="flex flex-wrap items-center gap-2.5 mt-auto pt-2"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast de aviso (sem alert) -->
+  <!-- Toast -->
   <div
     id="toast"
     class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-lg bg-cinema-card border border-cinema-crimson/60 text-xs font-semibold text-white shadow-2xl"
@@ -329,25 +277,27 @@
     aria-live="polite"
   ></div>
 
-  <!-- =========================================================
-       7. RODAPÉ
-       ========================================================= -->
+  <!-- RODAPÉ -->
   <footer class="border-t border-cinema-border bg-cinema-surface/40 px-4 sm:px-6 py-7 text-center text-xs text-zinc-500">
     <p>
       <strong class="text-zinc-300">Lado B</strong> — Acervo independente de legendas PT-BR. Não hospedamos filmes, torrents ou arquivos de vídeo.
     </p>
   </footer>
 
-  <!-- =========================================================
-       6. DADOS DOS 8 FILMES E LÓGICA INTERATIVA
-       ========================================================= -->
+  <!-- DADOS E LÓGICA -->
   <script>
-    // Cada filme pode combinar múltiplos selos (Shudder, Screambox, VOD, Fantasia, Sitges, Screamfest, TIFF, SXSW, Sundance, Blumhouse, A24, NEON, Cult)
+    // Configuração do repositório GitHub e da OMDb API (dados oficiais do IMDb)
+    const GITHUB_REPO = "ladobpage/ladob";
+    const GITHUB_FOLDER = "legendas";
+    const OMDB_API_KEY = "b5399439";
+
+    // Catálogo curado manualmente (com capas, sinopses e diretores)
     const LEGENDAS = [
       {
         titulo: "Split Rock",
         diretor: "Ryan Glover",
         ano: 2026,
+        duracao: "",
         circuito: "Shudder",
         selos: ["Shudder", "VOD", "Fantasia"],
         nota: "",
@@ -364,6 +314,7 @@
         titulo: "New Group",
         diretor: "Yûta Shimotsu",
         ano: 2025,
+        duracao: "",
         circuito: "Sitges",
         selos: ["Sitges", "TIFF", "VOD"],
         nota: "",
@@ -380,6 +331,7 @@
         titulo: "Mārama",
         diretor: "Taratoa Stappard",
         ano: 2026,
+        duracao: "",
         circuito: "Shudder",
         selos: ["Shudder", "Sundance", "Sitges"],
         nota: "",
@@ -396,6 +348,7 @@
         titulo: "Red Snow",
         diretor: "Ilja Rautsi",
         ano: 2026,
+        duracao: "",
         circuito: "SXSW",
         selos: ["VOD", "SXSW", "Fantasia"],
         nota: "",
@@ -412,6 +365,7 @@
         titulo: "Hollywoods",
         diretor: "Serena Reynolds",
         ano: 2026,
+        duracao: "",
         circuito: "VOD",
         selos: ["VOD", "Sundance"],
         nota: "",
@@ -428,6 +382,7 @@
         titulo: "Spiral (Uzumaki)",
         diretor: "Higuchinsky",
         ano: 2000,
+        duracao: "",
         circuito: "Cult",
         selos: ["Cult", "Fantasia"],
         nota: "",
@@ -444,6 +399,7 @@
         titulo: "Unholy Night",
         diretor: "Michael Gabriele",
         ano: 2026,
+        duracao: "",
         circuito: "Screambox",
         selos: ["Screambox", "Screamfest", "VOD"],
         nota: "",
@@ -460,6 +416,7 @@
         titulo: "The Dead Place",
         diretor: "Michael Pickle",
         ano: 2026,
+        duracao: "",
         circuito: "Screambox",
         selos: ["Screambox", "VOD", "Screamfest"],
         nota: "",
@@ -471,6 +428,23 @@
         sinopse: "O estudante Isaac Stecker (Idris Veliu) é atormentado por visões dos mortos, o que o torna um excluído na escola e abala sua família. Sua única amiga, Katharine (Lexi Graves), tenta ajudá-lo, mas um misterioso aluno novo (David Howard Thornton) o empurra a ceder ao demônio que tenta dominá-lo.",
         poster: "https://image.tmdb.org/t/p/w600_and_h900_face/qQz0xgFTwZ3XJr6MrgyVf0RcJ29.jpg",
         arquivo: "legendas/The.Dead.Place.2026.PT-BR.zip"
+      },
+      {
+        titulo: "Holy Father",
+        diretor: "Shravan Tiwari",
+        ano: 2026,
+        duracao: "",
+        circuito: "VOD",
+        selos: ["VOD"],
+        nota: "",
+        tags: ["Terror", "Sobrenatural", "Sem lançamento BR"],
+        tamanho: "-- KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "O experiente exorcista padre Isaac Wales (Eric Roberts) enfrenta um demônio ancestral que possui o padre Michael (Alan Wenzel). Ao investigar uma série de assassinatos ritualísticos, ele se une ao detetive cético Sam Harper (Bryan Easley) e a Luna (Mary Lirette), uma mulher com dons sobrenaturais, para deter uma conspiração maligna antes que o terror tome conta da comunidade.",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/y8vwsMGUm7Bcur2wnAwXmZ5UV1I.jpg",
+        arquivo: "legendas/Holy.Father.2026.PT-BR.zip"
       }
     ];
 
@@ -506,6 +480,164 @@
       const div = document.createElement("div");
       div.textContent = str;
       return div.innerHTML;
+    }
+
+    function formatNota(nota) {
+      if (!nota) return "";
+      const txt = String(nota).trim();
+      return txt.endsWith("%") ? txt : `${txt}%`;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || isNaN(bytes)) return "-- KB";
+      const kb = bytes / 1024;
+      return `${kb.toFixed(2).replace(".", ",")} KB`;
+    }
+
+    // Converte duração do padrão IMDb ("95 min") para "1h 35min"
+    function formatImdbRuntime(runtime) {
+      if (!runtime || runtime === "N/A") return "";
+      const mins = parseInt(runtime, 10);
+      if (isNaN(mins)) return runtime;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return h > 0 ? `${h}h ${m}min` : `${m}min`;
+    }
+
+    function parseFilename(filename) {
+      const semExt = filename.replace(/\.(zip|srt)$/i, "");
+      const match = semExt.match(/^(.*?)\.?((?:19|20)\d{2})(?:\.PT-BR)?$/i);
+      if (match) {
+        return {
+          titulo: match[1].replace(/[._]+/g, " ").trim() || semExt,
+          ano: Number(match[2])
+        };
+      }
+      return {
+        titulo: semExt.replace(/[._]+/g, " ").replace(/\bPT-BR\b/i, "").trim(),
+        ano: new Date().getFullYear()
+      };
+    }
+
+    function buildFilterPills() {
+      const groups = [
+        ["Plataformas e distribuidoras", ["Shudder","Screambox","VOD","A24","NEON","Blumhouse","IFC Films / IFC Midnight","Magnet Releasing","RLJE Films","XYZ Films","Dark Sky Films","Well Go USA","Epic Pictures / Dread","Bloody Disgusting","Tubi"]],
+        ["Festivais", ["Fantasia","Sitges","Screamfest","TIFF","SXSW","Sundance","Fantastic Fest","FrightFest","Overlook Film Festival","Beyond Fest","Brussels International Fantastic Film Festival","Tribeca","BFI London Film Festival – Cult"]],
+        ["Gêneros e estilos", [...new Set(LEGENDAS.flatMap(x => x.tags))].sort((a,b) => a.localeCompare(b, "pt-BR"))]
+      ];
+      const filterRoot = document.getElementById("filterPills");
+      const available = new Set(LEGENDAS.flatMap(x => [x.circuito, ...(x.selos || []), ...x.tags]));
+      filterRoot.innerHTML = '<button type="button" class="pill" data-filter="todos">Todos</button>' + groups.map(([name, values]) => {
+        const present = values.filter(v => available.has(v));
+        return present.length ? `<div class="filter-group"><strong>${escapeHtml(name)}</strong><div>${present.map(v => `<button type="button" class="pill" data-filter="${escapeHtml(v)}">${escapeHtml(v)}</button>`).join("")}</div></div>` : "";
+      }).join("");
+      filterRoot.querySelectorAll(".pill").forEach(btn => btn.addEventListener("click", () => setFilter(btn.dataset.filter)));
+      setFilter(activeFilter);
+    }
+
+    // 1. Lê automaticamente a pasta legendas/ no GitHub (tamanho + novos arquivos)
+    async function syncFromGitHub() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FOLDER}`);
+        if (!res.ok) return;
+        const files = await res.json();
+        if (!Array.isArray(files)) return;
+
+        const byPath = new Map(
+          files
+            .filter(file => file.type === "file" && /\.(zip|srt)$/i.test(file.name))
+            .map(file => [`${GITHUB_FOLDER}/${file.name}`.toLowerCase(), file])
+        );
+
+        let changed = false;
+        let addedCount = 0;
+
+        LEGENDAS.forEach(item => {
+          const match = byPath.get(item.arquivo.toLowerCase());
+          if (match && (!item.tamanho || item.tamanho.includes("--"))) {
+            item.tamanho = formatBytes(match.size);
+            changed = true;
+          }
+        });
+
+        const existingPaths = new Set(LEGENDAS.map(item => item.arquivo.toLowerCase()));
+        byPath.forEach((file, relPathLower) => {
+          if (existingPaths.has(relPathLower)) return;
+
+          const info = parseFilename(file.name);
+          LEGENDAS.push({
+            titulo: info.titulo,
+            diretor: "A definir",
+            ano: info.ano,
+            duracao: "",
+            circuito: "VOD",
+            selos: ["VOD"],
+            nota: "",
+            tags: ["Nova legenda"],
+            tamanho: formatBytes(file.size),
+            fps: "23.976 fps",
+            release: "WEB-DL",
+            status: "Revisada PT-BR",
+            sinopse: "Legenda detectada automaticamente na pasta legendas/ do GitHub.",
+            poster: "",
+            arquivo: `${GITHUB_FOLDER}/${file.name}`
+          });
+          addedCount++;
+          changed = true;
+        });
+
+        if (changed) {
+          if (addedCount > 0) buildFilterPills();
+          render();
+          if (addedCount > 0) {
+            showToast(`${addedCount} nova(s) legenda(s) detectada(s) do GitHub!`);
+          }
+        }
+      } catch (err) {
+        console.warn("Não foi possível verificar novas legendas no GitHub:", err);
+      }
+    }
+
+    // 2. Busca duração, aprovação (%) e capa/diretor (se faltar) do IMDb via OMDb
+    async function syncFromImdb() {
+      if (!OMDB_API_KEY) return;
+      let changed = false;
+
+      for (const item of LEGENDAS) {
+        if (item.duracao && item.nota && item.poster && item.diretor !== "A definir") continue;
+
+        try {
+          const query = item.imdbId
+            ? `i=${encodeURIComponent(item.imdbId)}`
+            : `t=${encodeURIComponent(item.titulo)}&y=${encodeURIComponent(item.ano)}`;
+
+          const res = await fetch(`https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&${query}`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data.Response !== "True") continue;
+
+          if (!item.nota && data.imdbRating && data.imdbRating !== "N/A") {
+            item.nota = `${Math.round(parseFloat(data.imdbRating) * 10)}%`;
+            changed = true;
+          }
+          if (!item.duracao && data.Runtime && data.Runtime !== "N/A") {
+            item.duracao = formatImdbRuntime(data.Runtime);
+            changed = true;
+          }
+          if (item.diretor === "A definir" && data.Director && data.Director !== "N/A") {
+            item.diretor = data.Director;
+            changed = true;
+          }
+          if (!item.poster && data.Poster && data.Poster !== "N/A") {
+            item.poster = data.Poster;
+            changed = true;
+          }
+        } catch (err) {
+          console.warn(`Erro ao buscar dados IMDb de "${item.titulo}":`, err);
+        }
+      }
+
+      if (changed) render();
     }
 
     function setFilter(filterValue) {
@@ -568,20 +700,21 @@
           String(item.ano).includes(q) ||
           item.circuito.toLowerCase().includes(q) ||
           selos.some((s) => s.toLowerCase().includes(q)) ||
-          item.tags.some((t) => t.toLowerCase().includes(q)) || item.diretor.toLowerCase().includes(q) || item.sinopse.toLowerCase().includes(q);
+          item.tags.some((t) => t.toLowerCase().includes(q)) ||
+          item.diretor.toLowerCase().includes(q) ||
+          item.sinopse.toLowerCase().includes(q);
 
         return matchFilter && matchQuery;
       });
 
       if (sortBy === "titulo") {
         list.sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
-      } else if (sortBy === "ano") {
+      } else if (sortBy === "ano" || sortBy === "recentes") {
         list.sort((a, b) => b.ano - a.ano);
       } else if (sortBy === "nota") {
         list.sort((a, b) => (parseFloat(b.nota) || 0) - (parseFloat(a.nota) || 0));
       }
 
-      if (sortBy === "recentes") list.sort((a,b) => b.ano-a.ano);
       return list;
     }
 
@@ -607,6 +740,8 @@
             const idx = LEGENDAS.indexOf(item);
             const selos = item.selos || [item.circuito];
             const topSelos = selos.slice(0, 2);
+            const notaFmt = formatNota(item.nota);
+            const metaLine = [item.ano, item.duracao, item.release, item.tamanho].filter(Boolean).join(" • ");
             return `
               <article
                 data-idx="${idx}"
@@ -619,7 +754,6 @@
                   <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
                     ${posterMarkup(item)}
                   </div>
-                  <!-- Badges de canto -->
                   <div class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1 z-10">
                     <span class="inline-block text-[10px] font-extrabold tracking-wider uppercase px-2 py-0.5 rounded bg-cinema-crimson text-white shadow">
                       PT-BR
@@ -639,8 +773,8 @@
                       .join("")}
                   </div>
                   ${
-                    item.nota
-                      ? `<span class="absolute top-2.5 right-2.5 z-10 bg-cinema-bg/90 border border-amber-500/50 text-cinema-gold text-[11px] font-extrabold px-2 py-0.5 rounded backdrop-blur-sm">★ ${escapeHtml(item.nota)}</span>`
+                    notaFmt
+                      ? `<span class="absolute top-2.5 right-2.5 z-10 bg-cinema-bg/90 border border-amber-500/50 text-cinema-gold text-[11px] font-extrabold px-2 py-0.5 rounded backdrop-blur-sm" title="Aprovação padrão TMDB">★ ${escapeHtml(notaFmt)}</span>`
                       : ""
                   }
                 </div>
@@ -650,7 +784,7 @@
                     ${escapeHtml(item.titulo)}
                   </h3>
                   <p class="text-xs text-zinc-500">
-                    ${item.ano} • ${escapeHtml(item.release)} • ${escapeHtml(item.tamanho)}
+                    ${escapeHtml(metaLine)}
                   </p>
                   <p class="text-xs text-zinc-400">Direção: ${escapeHtml(item.diretor)}</p>
                   <p class="text-sm text-zinc-300 leading-relaxed synopsis-card">${escapeHtml(item.sinopse)}</p>
@@ -675,10 +809,13 @@
           .map((item) => {
             const idx = LEGENDAS.indexOf(item);
             const selos = item.selos || [item.circuito];
+            const notaFmt = formatNota(item.nota);
             return `
               <tr data-idx="${idx}" class="hover:bg-red-600/5 transition-colors cursor-pointer">
                 <td class="px-4 py-3.5 font-bold text-white">${escapeHtml(item.titulo)}</td>
                 <td class="px-3 py-3.5 text-zinc-300 font-mono text-xs">${item.ano}</td>
+                <td class="px-3 py-3.5 text-zinc-300 font-mono text-xs">${item.duracao ? escapeHtml(item.duracao) : "—"}</td>
+                <td class="px-3 py-3.5 text-xs font-bold ${notaFmt ? "text-cinema-gold" : "text-zinc-500"}">${notaFmt ? escapeHtml(notaFmt) : "—"}</td>
                 <td class="px-3 py-3.5">
                   <div class="flex flex-wrap gap-1">
                     ${selos
@@ -702,10 +839,10 @@
                   <a
                     href="${escapeHtml(item.arquivo)}"
                     download
-                    onclick="event.stopPropagation(); showToast('Download iniciado: ${escapeHtml(item.titulo)} (.zip)');"
+                    onclick="event.stopPropagation(); showToast('Download iniciado: ${escapeHtml(item.titulo)}');"
                     class="inline-block bg-cinema-crimson hover:bg-cinema-crimsonHover text-white text-xs font-bold px-3 py-1.5 rounded-md transition"
                   >
-                    Baixar .zip
+                    Baixar
                   </a>
                 </td>
               </tr>
@@ -717,9 +854,16 @@
 
     function openModal(item) {
       const selos = item.selos || [item.circuito];
+      const notaFmt = formatNota(item.nota);
       document.getElementById("modalPoster").innerHTML = posterMarkup(item);
       document.getElementById("modalTitle").textContent = item.titulo;
-      document.getElementById("modalSub").textContent = `${item.ano} • Direção: ${item.diretor} • ${selos.join(" • ")}${item.nota ? ` • ★ ${item.nota}` : ""}`;
+      document.getElementById("modalSub").textContent = [
+        item.ano,
+        item.duracao || null,
+        `Direção: ${item.diretor}`,
+        selos.join(" • "),
+        notaFmt ? `★ ${notaFmt}` : null
+      ].filter(Boolean).join(" • ");
 
       document.getElementById("modalSelos").innerHTML = selos
         .map(
@@ -744,6 +888,14 @@
       document.getElementById("modalSynopsis").textContent = item.sinopse;
       document.getElementById("modalTech").innerHTML = `
         <div>
+          <div class="text-[10px] uppercase tracking-wider text-zinc-500">Duração</div>
+          <div class="font-semibold text-zinc-100 mt-0.5">${item.duracao ? escapeHtml(item.duracao) : "—"}</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-zinc-500">Aprovação</div>
+          <div class="font-semibold ${notaFmt ? "text-cinema-gold" : "text-zinc-100"} mt-0.5">${notaFmt ? escapeHtml(notaFmt) : "—"}</div>
+        </div>
+        <div>
           <div class="text-[10px] uppercase tracking-wider text-zinc-500">Release</div>
           <div class="font-semibold text-zinc-100 mt-0.5">${escapeHtml(item.release)}</div>
         </div>
@@ -764,12 +916,11 @@
         <a
           href="${escapeHtml(item.arquivo)}"
           download
-          onclick="showToast('Download iniciado: ${escapeHtml(item.titulo)} (.zip)');"
+          onclick="showToast('Download iniciado: ${escapeHtml(item.titulo)}');"
           class="inline-flex items-center justify-center gap-2 bg-cinema-crimson hover:bg-cinema-crimsonHover text-white font-bold text-sm px-5 py-2.5 rounded-lg transition shadow-[0_0_20px_rgba(220,38,38,0.28)]"
         >
-          Baixar legenda (.zip)
+          Baixar legenda
         </a>
-
       `;
 
       modalBackdrop.classList.remove("hidden");
@@ -781,9 +932,7 @@
       document.body.classList.remove("overflow-hidden");
     }
 
-    // Event Listeners
     document.addEventListener("click", (e) => {
-      // Clique em selo dentro do modal fecha o modal e filtra
       const modalSeloBtn = e.target.closest("[data-modal-selo]");
       if (modalSeloBtn) {
         const target = modalSeloBtn.dataset.modalSelo;
@@ -792,7 +941,6 @@
         return;
       }
 
-      // Clique em badge de selo no card/tabela filtra sem abrir modal
       const seloBtn = e.target.closest("[data-selo-filter]");
       if (seloBtn) {
         e.stopPropagation();
@@ -821,12 +969,6 @@
       if (e.target === modalBackdrop) closeModal();
     });
 
-    document.querySelectorAll(".pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setFilter(btn.dataset.filter);
-      });
-    });
-
     clearFilterBtn.addEventListener("click", () => setFilter("todos"));
 
     btnGrid.addEventListener("click", () => {
@@ -846,22 +988,9 @@
     searchInput.addEventListener("input", render);
     sortSelect.addEventListener("change", render);
 
-    // Filtros editoriais: só exibem opções com títulos associados no acervo.
-    const groups = [
-      ["Plataformas e distribuidoras", ["Shudder","Screambox","VOD","A24","NEON","Blumhouse","IFC Films / IFC Midnight","Magnet Releasing","RLJE Films","XYZ Films","Dark Sky Films","Well Go USA","Epic Pictures / Dread","Bloody Disgusting","Tubi"]],
-      ["Festivais", ["Fantasia","Sitges","Screamfest","TIFF","SXSW","Sundance","Fantastic Fest","FrightFest","Overlook Film Festival","Beyond Fest","Brussels International Fantastic Film Festival","Tribeca","BFI London Film Festival – Cult"]],
-      ["Gêneros e estilos", [...new Set(LEGENDAS.flatMap(x=>x.tags))].sort((a,b)=>a.localeCompare(b,"pt-BR"))]
-    ];
-    const filterRoot = document.getElementById("filterPills");
-    const available = new Set(LEGENDAS.flatMap(x=>[x.circuito,...x.selos,...x.tags]));
-    filterRoot.innerHTML = '<button type="button" class="pill" data-filter="todos">Todos</button>' + groups.map(([name,values])=>{
-      const present=values.filter(v=>available.has(v));
-      return present.length ? `<div class="filter-group"><strong>${escapeHtml(name)}</strong><div>${present.map(v=>`<button type="button" class="pill" data-filter="${escapeHtml(v)}">${escapeHtml(v)}</button>`).join("")}</div></div>` : "";
-    }).join("");
-    filterRoot.querySelectorAll(".pill").forEach(btn=>btn.addEventListener("click",()=>setFilter(btn.dataset.filter)));
-    setFilter("todos");
-    // Renderização inicial
+    buildFilterPills();
     render();
+    syncFromGitHub().then(syncFromImdb);
   </script>
 </body>
 </html>

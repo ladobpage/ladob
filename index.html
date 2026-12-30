@@ -341,6 +341,21 @@
     const TMDB_API_KEY = "67d07bb15caedaeaf0614464c67edb90";
     const DEFAULT_AUTO_SYNOPSIS = "Legenda detectada automaticamente na pasta legendas/ do GitHub.";
 
+    // Tradução simples de gêneros do OMDb caso o TMDB não retorne
+    const GENRE_PT_MAP = {
+      Horror: "Terror",
+      Thriller: "Suspense",
+      Mystery: "Mistério",
+      Drama: "Drama",
+      Comedy: "Comédia",
+      Fantasy: "Fantasia",
+      "Sci-Fi": "Ficção Científica",
+      Action: "Ação",
+      Crime: "Crime",
+      Adventure: "Aventura",
+      Romance: "Romance"
+    };
+
     const LEGENDAS = [
       {
         titulo: "Split Rock",
@@ -348,9 +363,9 @@
         ano: 2026,
         duracao: "",
         circuito: "Shudder",
-        selos: ["Shudder", "VOD", "Fantasia"],
+        selos: ["Shudder", "Fantasia", "VOD"],
         nota: "",
-        tags: ["Tenso", "Sem lançamento BR"],
+        tags: ["Terror", "Tenso", "Sobrenatural"],
         tamanho: "37,78 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
@@ -367,7 +382,7 @@
         circuito: "Sitges",
         selos: ["Sitges", "TIFF", "VOD"],
         nota: "",
-        tags: ["Psicológico", "Festival"],
+        tags: ["Terror", "Psicológico", "Perturbador"],
         tamanho: "39,10 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
@@ -384,7 +399,7 @@
         circuito: "Shudder",
         selos: ["Shudder", "Sundance", "Sitges"],
         nota: "",
-        tags: ["Folk Horror", "Sombrio"],
+        tags: ["Folk Horror", "Sombrio", "Atmosférico"],
         tamanho: "26,17 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
@@ -399,9 +414,9 @@
         ano: 2026,
         duracao: "",
         circuito: "SXSW",
-        selos: ["VOD", "SXSW", "Fantasia"],
+        selos: ["SXSW", "Fantasia", "VOD"],
         nota: "",
-        tags: ["Inverno", "Suspense"],
+        tags: ["Terror", "Suspense", "Sombrio"],
         tamanho: "41,67 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
@@ -418,7 +433,7 @@
         circuito: "VOD",
         selos: ["VOD", "Sundance"],
         nota: "",
-        tags: ["Indie", "Sem lançamento BR"],
+        tags: ["Terror", "Indie", "Psicológico"],
         tamanho: "34,67 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
@@ -435,7 +450,7 @@
         circuito: "Cult",
         selos: ["Cult", "Fantasia"],
         nota: "",
-        tags: ["J-Horror", "Surreal", "Cult"],
+        tags: ["J-Horror", "Surreal", "Perturbador"],
         tamanho: "35,46 KB",
         fps: "23.976 fps",
         release: "BluRay",
@@ -452,7 +467,7 @@
         circuito: "Screambox",
         selos: ["Screambox", "Screamfest", "VOD"],
         nota: "",
-        tags: ["Sobrenatural", "Perturbador"],
+        tags: ["Terror", "Sobrenatural", "Perturbador"],
         tamanho: "49,80 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
@@ -467,9 +482,9 @@
         ano: 2026,
         duracao: "",
         circuito: "Screambox",
-        selos: ["Screambox", "VOD", "Screamfest"],
+        selos: ["Screambox", "Screamfest", "VOD"],
         nota: "",
-        tags: ["Terror", "Atmosférico"],
+        tags: ["Terror", "Atmosférico", "Sombrio"],
         tamanho: "66,30 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
@@ -484,9 +499,9 @@
         ano: 2026,
         duracao: "1h 33min",
         circuito: "VOD",
-        selos: ["VOD"],
+        selos: ["VOD", "Indie"],
         nota: "36%",
-        tags: ["Terror", "Sobrenatural", "Sem lançamento BR"],
+        tags: ["Terror", "Sobrenatural", "Sombrio"],
         tamanho: "49,08 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
@@ -501,14 +516,14 @@
         ano: 2026,
         duracao: "1h 35min",
         circuito: "VOD",
-        selos: ["VOD"],
+        selos: ["VOD", "Indie"],
         nota: "44%",
-        tags: ["Terror", "Nova legenda"],
+        tags: ["Terror", "Suspense", "Vingança"],
         tamanho: "54,74 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
-        sinopse: "",
+        sinopse: "Após um ataque brutal contra sua família, a jovem Lex Bowen (Katherine Evans) decide fazer justiça com as próprias mãos. Movida pela sede de vingança, ela parte à caça do grupo de criminosos liderado por Rand (Chad Rook) e Cosette (Hailey Foss), transformando o que parecia ser um alvo fácil em um pesadelo para os agressores.",
         poster: "",
         arquivo: "legendas/Prank.Night.2026.PT-BR.zip"
       }
@@ -612,9 +627,17 @@
       };
     }
 
+    // Garante sempre 2 selos na capa (festival / streaming / VOD / Cult)
+    function getCoverSelos(item) {
+      const list = [...new Set([...(item.selos || []), item.circuito].filter(Boolean))];
+      if (list.length === 0) return ["VOD", "Indie"];
+      if (list.length === 1) return [list[0], list[0] === "VOD" ? "Indie" : "VOD"];
+      return list.slice(0, 2);
+    }
+
     function buildFilterPills() {
       const groups = [
-        ["Plataformas e distribuidoras", ["Shudder","Screambox","VOD","A24","NEON","Blumhouse","IFC Films / IFC Midnight","Magnet Releasing","RLJE Films","XYZ Films","Dark Sky Films","Well Go USA","Epic Pictures / Dread","Bloody Disgusting","Tubi"]],
+        ["Plataformas e distribuidoras", ["Shudder","Screambox","VOD","Indie","Cult","A24","NEON","Blumhouse","IFC Films / IFC Midnight","Magnet Releasing","RLJE Films","XYZ Films","Dark Sky Films","Well Go USA","Epic Pictures / Dread","Bloody Disgusting","Tubi"]],
         ["Festivais", ["Fantasia","Sitges","Screamfest","TIFF","SXSW","Sundance","Fantastic Fest","FrightFest","Overlook Film Festival","Beyond Fest","Brussels International Fantastic Film Festival","Tribeca","BFI London Film Festival – Cult"]],
         ["Gêneros e estilos", [...new Set(LEGENDAS.flatMap(x => x.tags))].sort((a,b) => a.localeCompare(b, "pt-BR"))]
       ];
@@ -675,9 +698,9 @@
             ano: info.ano,
             duracao: "",
             circuito: "VOD",
-            selos: ["VOD"],
+            selos: ["VOD", "Indie"],
             nota: "",
-            tags: ["Nova legenda"],
+            tags: ["Terror"],
             tamanho: formatBytes(file.size),
             fps: "23.976 fps",
             release: "WEB-DL",
@@ -703,7 +726,7 @@
       }
     }
 
-    // Consulta TMDB — retorna também o imdb_id exato para não confundir filmes homônimos
+    // Consulta TMDB — retorna créditos, IDs externos e keywords para montar até 3 tags
     async function fetchTmdbData(item) {
       if (!TMDB_API_KEY) return null;
       const cleanTitle = item.titulo.replace(/\s*\(.*?\)\s*/g, " ").trim();
@@ -724,7 +747,7 @@
       }
       if (!movie) return null;
 
-      const detRes = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?api_key=${TMDB_API_KEY}&language=pt-BR&append_to_response=credits,external_ids`);
+      const detRes = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?api_key=${TMDB_API_KEY}&language=pt-BR&append_to_response=credits,external_ids,keywords`);
       if (!detRes.ok) return null;
       return await detRes.json();
     }
@@ -747,13 +770,14 @@
       return null;
     }
 
-    // 2. Busca SIMULTÂNEA (TMDB + OMDb/IMDb) cruzando o ID exato do IMDb e preenchendo também sinopse
+    // 2. Busca SIMULTÂNEA (TMDB + OMDb/IMDb) cruzando o ID exato do IMDb e completando sinopse + 3 tags
     async function syncMetadata() {
       let changed = false;
 
       for (const item of LEGENDAS) {
         const needsSynopsis = !item.sinopse || item.sinopse === DEFAULT_AUTO_SYNOPSIS;
-        if (item.duracao && item.nota && item.poster && item.diretor !== "A definir" && !needsSynopsis) continue;
+        const needsTags = !item.tags || item.tags.length < 3;
+        if (item.duracao && item.nota && item.poster && item.diretor !== "A definir" && !needsSynopsis && !needsTags) continue;
 
         try {
           const tmdb = await fetchTmdbData(item).catch(() => null);
@@ -767,6 +791,26 @@
               changed = true;
             } else if (omdb && omdb.Plot && omdb.Plot !== "N/A") {
               item.sinopse = omdb.Plot.trim();
+              changed = true;
+            }
+          }
+
+          // Completa automaticamente até 3 tags usando gêneros do TMDB/OMDb
+          if (needsTags) {
+            const tagSet = new Set(item.tags || []);
+            if (tmdb && Array.isArray(tmdb.genres)) {
+              tmdb.genres.forEach(g => {
+                if (tagSet.size < 3 && g && g.name) tagSet.add(g.name);
+              });
+            }
+            if (omdb && omdb.Genre && omdb.Genre !== "N/A") {
+              omdb.Genre.split(",").map(s => s.trim()).forEach(g => {
+                const pt = GENRE_PT_MAP[g] || g;
+                if (tagSet.size < 3 && pt) tagSet.add(pt);
+              });
+            }
+            if (tagSet.size > (item.tags || []).length) {
+              item.tags = [...tagSet].slice(0, 3);
               changed = true;
             }
           }
@@ -822,7 +866,10 @@
         }
       }
 
-      if (changed) render();
+      if (changed) {
+        buildFilterPills();
+        render();
+      }
     }
 
     function setFilter(filterValue) {
@@ -847,7 +894,7 @@
       if (item.poster && item.poster.trim() !== "") {
         return `<img src="${escapeHtml(item.poster)}" alt="Pôster de ${escapeHtml(item.titulo)}" loading="lazy" class="w-full h-full object-cover" />`;
       }
-      const primarySelo = (item.selos && item.selos[0]) || item.circuito || "";
+      const primarySelo = getCoverSelos(item)[0];
       return `
         <div class="poster-fallback w-full h-full flex flex-col justify-end p-4 sm:p-5">
           <div class="relative text-lg sm:text-xl font-black uppercase leading-tight tracking-tight text-white mb-1">
@@ -915,8 +962,7 @@
         gridView.innerHTML = items
           .map((item) => {
             const idx = LEGENDAS.indexOf(item);
-            const selos = item.selos || [item.circuito];
-            const topSelos = selos.slice(0, 2);
+            const topSelos = getCoverSelos(item);
             const metaLine = [item.ano, item.duracao, item.release, item.tamanho].filter(Boolean).join(" • ");
             return `
               <article
@@ -931,9 +977,6 @@
                     ${posterMarkup(item)}
                   </div>
                   <div class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1 z-10">
-                    <span class="inline-block text-[10px] font-extrabold tracking-wider uppercase px-2 py-0.5 rounded bg-cinema-crimson text-white shadow">
-                      PT-BR
-                    </span>
                     ${topSelos
                       .map(
                         (selo) => `
@@ -962,7 +1005,7 @@
                   <p class="text-sm text-zinc-300 leading-relaxed synopsis-card">${escapeHtml(item.sinopse || DEFAULT_AUTO_SYNOPSIS)}</p>
                   <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
                     ${item.tags
-                      .slice(0, 2)
+                      .slice(0, 3)
                       .map(
                         (t) =>
                           `<span class="text-[11px] text-zinc-300 bg-white/5 border border-cinema-border px-2 py-0.5 rounded">${escapeHtml(t)}</span>`
@@ -980,7 +1023,7 @@
         tableBody.innerHTML = items
           .map((item) => {
             const idx = LEGENDAS.indexOf(item);
-            const selos = item.selos || [item.circuito];
+            const selos = getCoverSelos(item);
             const notaFmt = formatNota(item.nota);
             return `
               <tr data-idx="${idx}" class="hover:bg-red-600/5 transition-colors cursor-pointer">
@@ -1052,6 +1095,7 @@
         .join("");
 
       document.getElementById("modalTags").innerHTML = item.tags
+        .slice(0, 3)
         .map(
           (t) =>
             `<span class="text-xs text-zinc-300 bg-white/5 border border-cinema-border px-2.5 py-0.5 rounded">${escapeHtml(t)}</span>`

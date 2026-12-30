@@ -339,6 +339,7 @@
     const GITHUB_FOLDER = "legendas";
     const OMDB_API_KEY = "b5399439";
     const TMDB_API_KEY = "67d07bb15caedaeaf0614464c67edb90";
+    const DEFAULT_AUTO_SYNOPSIS = "Legenda detectada automaticamente na pasta legendas/ do GitHub.";
 
     const LEGENDAS = [
       {
@@ -493,6 +494,23 @@
         sinopse: "O experiente exorcista padre Isaac Wales (Eric Roberts) enfrenta um demônio ancestral que possui o padre Michael (Alan Wenzel). Ao investigar uma série de assassinatos ritualísticos, ele se une ao detetive cético Sam Harper (Bryan Easley) e a Luna (Mary Lirette), uma mulher com dons sobrenaturais, para deter uma conspiração maligna antes que o terror tome conta da comunidade.",
         poster: "https://image.tmdb.org/t/p/w600_and_h900_face/y8vwsMGUm7Bcur2wnAwXmZ5UV1I.jpg",
         arquivo: "legendas/Holy.Father.2026.PT-BR.zip"
+      },
+      {
+        titulo: "Prank Night",
+        diretor: "R. Trevor Griffiths",
+        ano: 2026,
+        duracao: "1h 35min",
+        circuito: "VOD",
+        selos: ["VOD"],
+        nota: "44%",
+        tags: ["Terror", "Nova legenda"],
+        tamanho: "54,74 KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "",
+        poster: "",
+        arquivo: "legendas/Prank.Night.2026.PT-BR.zip"
       }
     ];
 
@@ -664,7 +682,7 @@
             fps: "23.976 fps",
             release: "WEB-DL",
             status: "Revisada PT-BR",
-            sinopse: "Legenda detectada automaticamente na pasta legendas/ do GitHub.",
+            sinopse: DEFAULT_AUTO_SYNOPSIS,
             poster: "",
             arquivo: `${GITHUB_FOLDER}/${file.name}`
           });
@@ -729,17 +747,29 @@
       return null;
     }
 
-    // 2. Busca SIMULTÂNEA (TMDB + OMDb/IMDb) cruzando o ID exato do IMDb
+    // 2. Busca SIMULTÂNEA (TMDB + OMDb/IMDb) cruzando o ID exato do IMDb e preenchendo também sinopse
     async function syncMetadata() {
       let changed = false;
 
       for (const item of LEGENDAS) {
-        if (item.duracao && item.nota && item.poster && item.diretor !== "A definir") continue;
+        const needsSynopsis = !item.sinopse || item.sinopse === DEFAULT_AUTO_SYNOPSIS;
+        if (item.duracao && item.nota && item.poster && item.diretor !== "A definir" && !needsSynopsis) continue;
 
         try {
           const tmdb = await fetchTmdbData(item).catch(() => null);
           const detectedImdbId = tmdb && tmdb.external_ids ? tmdb.external_ids.imdb_id : null;
           const omdb = await fetchOmdbData(item, detectedImdbId).catch(() => null);
+
+          // Sinopse (prioriza PT-BR do TMDB, depois OMDb)
+          if (needsSynopsis) {
+            if (tmdb && tmdb.overview && tmdb.overview.trim() !== "") {
+              item.sinopse = tmdb.overview.trim();
+              changed = true;
+            } else if (omdb && omdb.Plot && omdb.Plot !== "N/A") {
+              item.sinopse = omdb.Plot.trim();
+              changed = true;
+            }
+          }
 
           // Aprovação (%)
           if (!item.nota) {
@@ -929,7 +959,7 @@
                     ${escapeHtml(metaLine)}
                   </p>
                   <p class="text-xs text-zinc-400">Direção: ${escapeHtml(item.diretor)}</p>
-                  <p class="text-sm text-zinc-300 leading-relaxed synopsis-card">${escapeHtml(item.sinopse)}</p>
+                  <p class="text-sm text-zinc-300 leading-relaxed synopsis-card">${escapeHtml(item.sinopse || DEFAULT_AUTO_SYNOPSIS)}</p>
                   <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
                     ${item.tags
                       .slice(0, 2)
@@ -1027,7 +1057,7 @@
             `<span class="text-xs text-zinc-300 bg-white/5 border border-cinema-border px-2.5 py-0.5 rounded">${escapeHtml(t)}</span>`
         )
         .join("");
-      document.getElementById("modalSynopsis").textContent = item.sinopse;
+      document.getElementById("modalSynopsis").textContent = item.sinopse || DEFAULT_AUTO_SYNOPSIS;
       document.getElementById("modalTech").innerHTML = `
         <div>
           <div class="text-[10px] uppercase tracking-wider text-zinc-500">Duração</div>

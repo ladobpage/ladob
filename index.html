@@ -144,7 +144,7 @@
         </span>
       </a>
 
-      <!-- Busca centralizada no desktop (ocupa o espaço ocioso) -->
+      <!-- Busca centralizada no desktop -->
       <div class="hidden md:block relative flex-1 max-w-md mx-4">
         <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
@@ -335,12 +335,11 @@
 
   <!-- DADOS E LÓGICA -->
   <script>
-    // Configuração do repositório GitHub e da OMDb API (dados oficiais do IMDb)
     const GITHUB_REPO = "ladobpage/ladob";
     const GITHUB_FOLDER = "legendas";
     const OMDB_API_KEY = "b5399439";
+    const TMDB_API_KEY = "67d07bb15caedaeaf0614464c67edb90";
 
-    // Catálogo curado manualmente (com capas, sinopses e diretores)
     const LEGENDAS = [
       {
         titulo: "Split Rock",
@@ -482,12 +481,12 @@
         titulo: "Holy Father",
         diretor: "Shravan Tiwari",
         ano: 2026,
-        duracao: "",
+        duracao: "1h 33min",
         circuito: "VOD",
         selos: ["VOD"],
-        nota: "",
+        nota: "36%",
         tags: ["Terror", "Sobrenatural", "Sem lançamento BR"],
-        tamanho: "-- KB",
+        tamanho: "49,08 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
@@ -561,23 +560,22 @@
       return `${kb.toFixed(2).replace(".", ",")} KB`;
     }
 
-    // Normaliza o nome do arquivo para evitar duplicatas e corrigir links automaticamente
-    function normalizeKey(str) {
+    function normalizeTitleKey(str) {
       return String(str || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
         .replace(/^legendas\//, "")
         .replace(/\.(zip|srt)$/, "")
         .replace(/pt[-_.\s]?br/g, "")
+        .replace(/\b(19|20)\d{2}\b/g, "")
         .replace(/[^a-z0-9]/g, "");
     }
 
-    // Converte duração do padrão IMDb ("95 min") para "1h 35min"
-    function formatImdbRuntime(runtime) {
-      if (!runtime || runtime === "N/A") return "";
-      const mins = parseInt(runtime, 10);
-      if (isNaN(mins)) return runtime;
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
+    function formatRuntimeMinutes(mins) {
+      const mTotal = parseInt(mins, 10);
+      if (isNaN(mTotal) || mTotal <= 0) return "";
+      const h = Math.floor(mTotal / 60);
+      const m = mTotal % 60;
       return h > 0 ? `${h}h ${m}min` : `${m}min`;
     }
 
@@ -612,7 +610,7 @@
       setFilter(activeFilter);
     }
 
-    // 1. Lê automaticamente a pasta legendas/ no GitHub
+    // 1. Lê a pasta legendas/ no GitHub sem duplicar filmes já cadastrados
     async function syncFromGitHub() {
       try {
         const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FOLDER}`);
@@ -624,12 +622,16 @@
         let changed = false;
         let addedCount = 0;
 
+        const existingKeys = new Set();
         LEGENDAS.forEach(item => {
-          const targetKey = normalizeKey(item.arquivo);
-          const titleKey = normalizeKey(`${item.titulo}${item.ano}`);
+          const titleKey = normalizeTitleKey(item.titulo);
+          const fileKey = normalizeTitleKey(item.arquivo);
+          existingKeys.add(titleKey);
+          existingKeys.add(fileKey);
+
           const match = validFiles.find(f => {
-            const fKey = normalizeKey(f.name);
-            return fKey === targetKey || fKey === titleKey;
+            const fKey = normalizeTitleKey(f.name);
+            return fKey === titleKey || fKey === fileKey;
           });
           if (match) {
             const realPath = `${GITHUB_FOLDER}/${match.name}`;
@@ -644,12 +646,9 @@
           }
         });
 
-        const existingKeys = new Set(
-          LEGENDAS.flatMap(item => [normalizeKey(item.arquivo), normalizeKey(`${item.titulo}${item.ano}`)])
-        );
         validFiles.forEach(file => {
-          const fileKey = normalizeKey(file.name);
-          if (existingKeys.has(fileKey)) return;
+          const fKey = normalizeTitleKey(file.name);
+          if (existingKeys.has(fKey)) return;
 
           const info = parseFilename(file.name);
           LEGENDAS.push({
@@ -669,7 +668,7 @@
             poster: "",
             arquivo: `${GITHUB_FOLDER}/${file.name}`
           });
-          existingKeys.add(fileKey);
+          existingKeys.add(fKey);
           addedCount++;
           changed = true;
         });
@@ -686,15 +685,40 @@
       }
     }
 
-    // Busca na OMDb por imdbId, ou Título+Ano, ou só Título (fallback)
-    async function fetchOmdbData(item) {
+    // Consulta TMDB — retorna também o imdb_id exato para não confundir filmes homônimos
+    async function fetchTmdbData(item) {
+      if (!TMDB_API_KEY) return null;
       const cleanTitle = item.titulo.replace(/\s*\(.*?\)\s*/g, " ").trim();
-      const queries = item.imdbId
-        ? [`i=${encodeURIComponent(item.imdbId)}`]
-        : [
-            `t=${encodeURIComponent(cleanTitle)}&y=${encodeURIComponent(item.ano)}`,
-            `t=${encodeURIComponent(cleanTitle)}`
-          ];
+      const searchUrls = [
+        `https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}&year=${encodeURIComponent(item.ano)}&language=pt-BR`,
+        `https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}&language=pt-BR`
+      ];
+
+      let movie = null;
+      for (const url of searchUrls) {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data.results && data.results.length > 0) {
+          movie = data.results[0];
+          break;
+        }
+      }
+      if (!movie) return null;
+
+      const detRes = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?api_key=${TMDB_API_KEY}&language=pt-BR&append_to_response=credits,external_ids`);
+      if (!detRes.ok) return null;
+      return await detRes.json();
+    }
+
+    // Consulta OMDb (IMDb) — usa primeiro o imdbId exato (se fornecido ou descoberto pelo TMDB)
+    async function fetchOmdbData(item, detectedImdbId) {
+      if (!OMDB_API_KEY) return null;
+      const cleanTitle = item.titulo.replace(/\s*\(.*?\)\s*/g, " ").trim();
+      const exactId = item.imdbId || detectedImdbId;
+      const queries = exactId
+        ? [`i=${encodeURIComponent(exactId)}`, `t=${encodeURIComponent(cleanTitle)}&y=${encodeURIComponent(item.ano)}`]
+        : [`t=${encodeURIComponent(cleanTitle)}&y=${encodeURIComponent(item.ano)}`];
 
       for (const q of queries) {
         const res = await fetch(`https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&${q}`);
@@ -705,36 +729,66 @@
       return null;
     }
 
-    // 2. Busca duração, aprovação (%) e capa/diretor (se faltar) do IMDb via OMDb
-    async function syncFromImdb() {
-      if (!OMDB_API_KEY) return;
+    // 2. Busca SIMULTÂNEA (TMDB + OMDb/IMDb) cruzando o ID exato do IMDb
+    async function syncMetadata() {
       let changed = false;
 
       for (const item of LEGENDAS) {
         if (item.duracao && item.nota && item.poster && item.diretor !== "A definir") continue;
 
         try {
-          const data = await fetchOmdbData(item);
-          if (!data) continue;
+          const tmdb = await fetchTmdbData(item).catch(() => null);
+          const detectedImdbId = tmdb && tmdb.external_ids ? tmdb.external_ids.imdb_id : null;
+          const omdb = await fetchOmdbData(item, detectedImdbId).catch(() => null);
 
-          if (!item.nota && data.imdbRating && data.imdbRating !== "N/A") {
-            item.nota = `${Math.round(parseFloat(data.imdbRating) * 10)}%`;
-            changed = true;
+          // Aprovação (%)
+          if (!item.nota) {
+            if (omdb && omdb.imdbRating && omdb.imdbRating !== "N/A") {
+              item.nota = `${Math.round(parseFloat(omdb.imdbRating) * 10)}%`;
+              changed = true;
+            } else if (tmdb && tmdb.vote_average && tmdb.vote_average > 0) {
+              item.nota = `${Math.round(tmdb.vote_average * 10)}%`;
+              changed = true;
+            }
           }
-          if (!item.duracao && data.Runtime && data.Runtime !== "N/A") {
-            item.duracao = formatImdbRuntime(data.Runtime);
-            changed = true;
+
+          // Duração
+          if (!item.duracao) {
+            if (omdb && omdb.Runtime && omdb.Runtime !== "N/A") {
+              item.duracao = formatRuntimeMinutes(omdb.Runtime);
+              changed = true;
+            } else if (tmdb && tmdb.runtime && tmdb.runtime > 0) {
+              item.duracao = formatRuntimeMinutes(tmdb.runtime);
+              changed = true;
+            }
           }
-          if (item.diretor === "A definir" && data.Director && data.Director !== "N/A") {
-            item.diretor = data.Director;
-            changed = true;
+
+          // Diretor
+          if (item.diretor === "A definir") {
+            const tmdbDir = tmdb && tmdb.credits && tmdb.credits.crew
+              ? tmdb.credits.crew.find(p => p.job === "Director")
+              : null;
+            if (omdb && omdb.Director && omdb.Director !== "N/A") {
+              item.diretor = omdb.Director;
+              changed = true;
+            } else if (tmdbDir && tmdbDir.name) {
+              item.diretor = tmdbDir.name;
+              changed = true;
+            }
           }
-          if (!item.poster && data.Poster && data.Poster !== "N/A") {
-            item.poster = data.Poster;
-            changed = true;
+
+          // Capa (Pôster)
+          if (!item.poster) {
+            if (tmdb && tmdb.poster_path) {
+              item.poster = `https://image.tmdb.org/t/p/w600_and_h900_face${tmdb.poster_path}`;
+              changed = true;
+            } else if (omdb && omdb.Poster && omdb.Poster !== "N/A") {
+              item.poster = omdb.Poster;
+              changed = true;
+            }
           }
         } catch (err) {
-          console.warn(`Erro ao buscar dados IMDb de "${item.titulo}":`, err);
+          console.warn(`Erro ao buscar metadados de "${item.titulo}":`, err);
         }
       }
 
@@ -745,17 +799,9 @@
       activeFilter = filterValue;
       document.querySelectorAll(".pill").forEach((b) => {
         const isTarget = b.dataset.filter === filterValue;
-        if (isTarget) {
-          b.className =
-            filterValue === "todos"
-              ? "pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]"
-              : "pill px-3 py-1 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]";
-        } else {
-          b.className =
-            b.dataset.filter === "todos"
-              ? "pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white"
-              : "pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white";
-        }
+        b.className = isTarget
+          ? "pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]"
+          : "pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white";
       });
 
       if (activeFilter !== "todos") {
@@ -1095,7 +1141,7 @@
 
     buildFilterPills();
     render();
-    syncFromGitHub().then(syncFromImdb);
+    syncFromGitHub().then(syncMetadata);
   </script>
 </body>
 </html>

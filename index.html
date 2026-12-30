@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lado B — Legendas PT-BR &amp; Cinema de Gênero</title>
-  <meta name="description" content="Curadoria independente de terror, suspense e filmes fora do circuito comercial com legendas em PT-BR." />
+  <meta name="description" content="Curadoria independente de terror, suspense e filmes fora do circuito comercial com legendas em português" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -31,7 +31,6 @@
               crimson: '#dc2626',
               crimsonHover: '#ef4444',
               gold: '#f59e0b',
-              tmdbGreen: '#21d4b9',
             },
           },
         },
@@ -102,62 +101,32 @@
       animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Anel de avaliação estilo TMDb */
-    .rating-ring {
-      position: relative;
-      width: 50px;
-      height: 50px;
-      border-radius: 9999px;
-      background: #081c22;
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .rating-ring svg {
-      transform: rotate(-90deg);
-      width: 44px;
-      height: 44px;
-    }
-    .rating-ring circle {
-      fill: none;
-      stroke-width: 3;
-    }
-    .rating-ring .track {
-      stroke: #204529;
-    }
-    .rating-ring .bar {
-      stroke: #21d4b9;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.35s ease;
-    }
-
-    #gridView article {
-      border-radius: 12px;
-    }
-    #gridView article h3 {
-      white-space: normal;
-    }
-    .synopsis-card {
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
+    .hidden { display: none !important; }
+    #modalPoster { align-self: stretch; }
+    #modalPoster img { width:100%; height:100%; max-height:80vh; object-fit:contain; }
+    #gridView article { border-radius: 12px; }
+    #gridView article h3 { white-space: normal; }
+    .synopsis-card { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
     @media (max-width: 640px) {
-      #gridView {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      #gridView article .synopsis-card {
-        -webkit-line-clamp: 3;
-      }
-      #modalPosterWrap {
-        max-height: 36vh;
-      }
+      #gridView { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+      #gridView article .synopsis-card { -webkit-line-clamp: 3; }
+      #modalPoster { max-height: 38vh; min-height: 0; }
+      #modalPoster img { max-height: 38vh; }
     }
+  
+    .curation {border:1px solid #30343e;border-radius:12px;background:#101216;padding:14px 18px;color:#d4d4d8}
+    .curation summary {cursor:pointer;font-weight:700;color:#f4f4f5;line-height:1.5}
+    .curation-content {max-width:850px;font-size:.92rem;line-height:1.65}
+    .curation-content h2 {font-weight:700;color:#fff;margin:1.1rem 0 .25rem}
+    .curation-content .muted {color:#a1a1aa;margin-top:1rem}
+    .filter-groups {display:flex;flex-direction:column;gap:14px;margin-top:14px}
+    .filter-group strong {display:block;font-size:.8rem;color:#a1a1aa;margin-bottom:6px}
+    .filter-group>div {display:flex;flex-wrap:wrap;gap:6px}
+    .filter-groups .pill {border:1px solid #343843;border-radius:999px;padding:6px 12px;font-size:.75rem;cursor:pointer}
+    #gridView article {border-radius:14px}
+    #gridView article .synopsis-card {display:block;-webkit-line-clamp:unset;overflow:visible}
+    #gridView article .poster-ratio img {object-fit:cover}
+    :focus-visible {outline:2px solid #ef4444;outline-offset:3px}
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-red-600/30 selection:text-red-200">
@@ -169,16 +138,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
       <!-- Marca Lado B: imagem incorporada -->
       <a href="#" class="flex items-center gap-3" aria-label="Lado B — início">
-        <img
-          src="data:image/webp;base64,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"
-          alt="Lado B — Cinema de Gênero, Legendas PT-BR"
-          width="68"
-          height="68"
-          class="rounded-lg object-contain shrink-0"
-        />
-        <span class="font-extrabold tracking-wider text-white">
-          LADO B <span class="block text-xs text-zinc-400">LEGENDAS PT-BR</span>
-        </span>
+        <img src="data:image/webp;base64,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" alt="Lado B — Cinema de Gênero, Legendas PT-BR" width="68" height="68" style="border-radius:8px;object-fit:contain">
+        <span class="font-extrabold tracking-wider text-white">LADO B <span class="block text-xs text-zinc-400">LEGENDAS PT-BR</span></span>
       </a>
 
       <!-- Ação -->
@@ -201,19 +162,21 @@
        ========================================================= -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-10 pb-6">
     <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-cinema-crimsonHover mb-3">
-      <span class="w-2 h-2 rounded-full bg-cinema-crimson shadow-[0_0_10px_#dc2626]"></span>
-      SHUDDER • SCREAMBOX • A24 • NEON • BLUMHOUSE • FESTIVAIS
+      <span class="w-2 h-2 rounded-full bg-cinema-crimson"></span> ACERVO LADO B · LEGENDAS PT-BR
     </div>
-
-    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08] text-white max-w-4xl mb-3">
-      Cinema de gênero que não chegou no Brasil — com legenda PT-BR.
-    </h1>
-    <p class="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed mb-7">
-      Curadoria independente de terror, suspense e filmes fora do circuito comercial (Fantasia, Sitges, Screamfest, TIFF, SXSW, Sundance, A24, NEON e Blumhouse). Apenas arquivos de legenda revisados e sincronizados.
-    </p>
-
+    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white max-w-4xl mb-3">Cinema de gênero além do circuito comercial.</h1>
+    <p class="text-sm sm:text-base text-zinc-300 max-w-3xl leading-relaxed mb-5">Uma curadoria independente de legendas em português brasileiro para descobrir o melhor do terror, do suspense e do cinema fantástico internacional. Explore os títulos, consulte as informações técnicas e baixe a legenda compatível com seu release.</p>
+    <details class="curation mb-6"><summary>Conheça nossa curadoria e os critérios de seleção</summary>
+      <div class="curation-content">
+      <h2>O que selecionamos</h2><p>Priorizamos produções independentes e internacionais, especialmente lançamentos de 2025 e 2026, com potencial de interesse para o público brasileiro de cinema de gênero. Buscamos obras sem lançamento comercial oficial no Brasil e, quando possível verificar, sem legendas oficiais em PT-BR. A disponibilidade pode mudar com o tempo. Clássicos cult e outros gêneros também podem integrar o acervo.</p>
+      <h2>Como as legendas são escolhidas</h2><p>Consideramos a disponibilidade de legendas de referência em inglês ou outros idiomas para tradução. As legendas publicadas passam por revisão e sincronização. Confira o release e o FPS antes de baixar: versões diferentes do mesmo filme podem exigir ajustes.</p>
+      <h2>Nosso universo</h2><p>Da atmosfera do terror sobrenatural e cósmico ao folk horror, slasher, body horror, terror psicológico, religioso, ocultista, de criaturas, experimental, antológico e found footage. Também exploramos comédia de horror, suspense psicológico, thrillers de sobrevivência, ficção científica sombria e cinema cult e underground. Outros gêneros são identificados individualmente.</p>
+      <h2>Plataformas e distribuidoras de referência</h2><p>Shudder, Screambox, VOD e lançamentos digitais, A24, NEON, Blumhouse, IFC Films / IFC Midnight, Magnet Releasing, RLJE Films, XYZ Films, Dark Sky Films, Well Go USA, Epic Pictures / Dread, Bloody Disgusting e Tubi.</p>
+      <h2>Festivais de referência</h2><p>Fantasia, Sitges, Screamfest, TIFF – Midnight Madness, SXSW – Midnighters, Sundance, Fantastic Fest, FrightFest, Overlook Film Festival, Beyond Fest, Brussels International Fantastic Film Festival, Tribeca e BFI London Film Festival – Cult.</p>
+      <p class="muted">As referências orientam a pesquisa editorial e não indicam afiliação, patrocínio ou participação de todos os títulos nesses circuitos. O Lado B disponibiliza apenas arquivos de legenda, não vídeos ou torrents.</p></div></details>
     <!-- Barra de Busca + Ordenação + Alternador Grade/Tabela -->
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+      <!-- Busca -->
       <div class="relative flex-1 max-w-xl">
         <svg class="w-4 h-4 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
@@ -222,11 +185,12 @@
         <input
           type="search"
           id="searchInput"
-          placeholder="Buscar por título, ano, diretor, festival, estúdio ou tag..."
+          placeholder="Buscar título, diretor, ano, festival ou gênero..."
           class="w-full bg-cinema-surface border border-cinema-border rounded-lg pl-11 pr-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-cinema-crimson focus:ring-2 focus:ring-red-600/20 transition"
         />
       </div>
 
+      <!-- Ordenação e View Toggle -->
       <div class="flex flex-wrap items-center gap-2.5">
         <select
           id="sortSelect"
@@ -236,9 +200,10 @@
           <option value="recentes">Mais recentes</option>
           <option value="titulo">Título A-Z</option>
           <option value="ano">Ano</option>
-          <option value="nota">Maior nota</option>
+          
         </select>
 
+        <!-- Alternador Grade / Tabela -->
         <div class="inline-flex bg-cinema-surface border border-cinema-border rounded-lg p-1" role="group" aria-label="Alternar visualização">
           <button
             type="button"
@@ -258,69 +223,7 @@
       </div>
     </div>
 
-    <!-- Filtros Organizados por Grupos -->
-    <div id="filterPills" role="group" aria-label="Filtrar por circuito, festival ou estúdio" class="bg-cinema-surface/60 border border-cinema-border rounded-xl p-3.5 sm:p-4 flex flex-col gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" class="pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]" data-filter="todos">
-          Todos
-        </button>
-
-        <span class="hidden sm:inline-block h-4 w-px bg-cinema-border mx-1"></span>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mr-0.5">Streaming &amp; VOD:</span>
-
-        <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Shudder">
-          Shudder
-        </button>
-        <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Screambox">
-          Screambox
-        </button>
-        <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="VOD">
-          VOD
-        </button>
-      </div>
-
-      <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4 pt-2.5 border-t border-cinema-border/70">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Festivais:</span>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Fantasia">
-            Fantasia
-          </button>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Sitges">
-            Sitges
-          </button>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Screamfest">
-            Screamfest
-          </button>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="TIFF">
-            TIFF
-          </button>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="SXSW">
-            SXSW
-          </button>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Sundance">
-            Sundance
-          </button>
-        </div>
-
-        <span class="hidden lg:inline-block h-4 w-px bg-cinema-border"></span>
-
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Estúdios &amp; Cult:</span>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Blumhouse">
-            Blumhouse
-          </button>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="A24">
-            A24
-          </button>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="NEON">
-            NEON
-          </button>
-          <button type="button" class="pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white" data-filter="Cult">
-            Cult
-          </button>
-        </div>
-      </div>
-    </div>
+    <details class="curation" id="filterPanel"><summary>Explorar por circuito, festival ou gênero</summary><div id="filterPills" role="group" aria-label="Filtros do acervo" class="filter-groups"></div></details>
   </section>
 
   <!-- =========================================================
@@ -347,12 +250,11 @@
     <!-- Tabela Técnica -->
     <div id="tableView" class="hidden bg-cinema-surface border border-cinema-border rounded-xl overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[820px] text-sm">
+        <table class="w-full text-left border-collapse min-w-[740px] text-sm">
           <thead>
             <tr class="bg-cinema-card border-b border-cinema-border text-[11px] font-bold uppercase tracking-wider text-zinc-400">
               <th class="px-4 py-3.5">Título</th>
               <th class="px-3 py-3.5">Ano</th>
-              <th class="px-3 py-3.5">Diretor</th>
               <th class="px-3 py-3.5">Circuitos / Selos</th>
               <th class="px-3 py-3.5">Release / FPS</th>
               <th class="px-3 py-3.5">Tamanho</th>
@@ -366,86 +268,55 @@
 
     <!-- Estado Vazio -->
     <div id="emptyState" class="hidden text-center py-16 px-4 rounded-xl border border-dashed border-cinema-border bg-cinema-surface/40">
-      <p class="text-sm font-semibold text-zinc-300">Nenhum filme encontrado para esse filtro ou busca.</p>
-      <p class="text-xs text-zinc-500 mt-1">Tente limpar a busca ou escolher outro circuito, festival ou estúdio.</p>
+      <p class="text-sm font-semibold text-zinc-300">Nenhuma legenda encontrada.</p>
+      <p class="text-xs text-zinc-500 mt-1">Tente outro termo de busca ou limpe os filtros para explorar todo o acervo.</p>
     </div>
   </main>
 
   <!-- =========================================================
-       5. MODAL DE DETALHES (ESTILO TMDB, SEM LINK EXTERNO)
+       5. MODAL DE DETALHES
        ========================================================= -->
   <div
     id="modalBackdrop"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm overflow-y-auto"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modalTitle"
   >
-    <div class="modal-animate relative w-full max-w-4xl bg-cinema-surface border border-cinema-border rounded-xl overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col">
-      <div id="modalBackdropBg" class="absolute inset-0 bg-cover bg-center opacity-20 blur-2xl scale-105 pointer-events-none"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#090b10] via-[#0e1117]/95 to-[#0e1117]/85 pointer-events-none"></div>
-
+    <div class="modal-animate relative w-full max-w-3xl bg-cinema-surface border border-cinema-border rounded-xl overflow-y-auto shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[90vh]">
+      <!-- Botão Fechar -->
       <button
         type="button"
         id="modalClose"
         aria-label="Fechar detalhes"
-        class="absolute top-3 right-3 z-30 w-8 h-8 rounded-full bg-cinema-bg/90 border border-cinema-border text-zinc-200 hover:text-white hover:border-cinema-crimson transition flex items-center justify-center text-sm"
+        class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-cinema-bg/85 border border-cinema-border text-zinc-200 hover:text-white hover:border-cinema-crimson transition flex items-center justify-center text-sm"
       >
         ✕
       </button>
 
-      <div class="relative z-10 p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 overflow-y-auto">
-        <div id="modalPosterWrap" class="md:col-span-4 flex justify-center md:block">
-          <div id="modalPoster" class="w-48 sm:w-56 md:w-full poster-ratio rounded-lg overflow-hidden border border-white/10 bg-cinema-bg shadow-xl"></div>
+      <!-- Pôster no Modal -->
+      <div id="modalPoster" class="md:col-span-5 bg-cinema-bg min-h-[220px] md:min-h-[380px] overflow-hidden"></div>
+
+      <!-- Conteúdo do Modal -->
+      <div class="md:col-span-7 p-6 flex flex-col gap-4 overflow-y-auto">
+        <div>
+          <h2 id="modalTitle" class="text-2xl font-black text-white leading-tight pr-8"></h2>
+          <p id="modalSub" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
         </div>
 
-        <div class="md:col-span-8 flex flex-col gap-4">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight pr-8">
-              <span id="modalTitle"></span>
-              <span id="modalYear" class="text-zinc-400 font-medium ml-1"></span>
-            </h2>
-            <p id="modalSub" class="text-xs sm:text-sm text-zinc-400 mt-1.5"></p>
-          </div>
+        <!-- Selos Clicáveis (Circuitos, Festivais e Estúdios) -->
+        <div id="modalSelos" class="flex flex-wrap gap-1.5"></div>
 
-          <div class="flex flex-wrap items-center gap-4">
-            <div id="modalRatingWrap" class="hidden items-center gap-2.5">
-              <div class="rating-ring">
-                <svg viewBox="0 0 44 44" aria-hidden="true">
-                  <circle class="track" cx="22" cy="22" r="18"></circle>
-                  <circle id="modalRatingBar" class="bar" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"></circle>
-                </svg>
-                <span id="modalRatingText" class="absolute inset-0 flex items-center justify-center text-[11px] font-black text-white"></span>
-              </div>
-              <div class="leading-tight">
-                <div class="text-xs font-bold text-white">Avaliação</div>
-                <div class="text-[11px] text-zinc-400">do acervo</div>
-              </div>
-            </div>
+        <!-- Tags de Clima -->
+        <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
 
-            <div id="modalSelos" class="flex flex-wrap gap-1.5"></div>
-          </div>
+        <p id="modalSynopsis" class="text-sm text-zinc-300 leading-relaxed"></p>
 
-          <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+        <!-- Grade Técnica -->
+        <div id="modalTech" class="grid grid-cols-2 gap-3 bg-cinema-card border border-cinema-border rounded-lg p-3.5 text-xs"></div>
 
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">Sinopse</h3>
-            <p id="modalSynopsis" class="text-sm text-zinc-200 leading-relaxed"></p>
-          </div>
-
-          <div id="modalTech" class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-cinema-card/90 border border-cinema-border rounded-lg p-3.5 text-xs"></div>
-
-          <div id="modalActions" class="flex flex-wrap items-center gap-2.5 mt-auto pt-2">
-            <a
-              id="modalDownloadLink"
-              href="#"
-              download
-              class="inline-flex items-center justify-center gap-2 bg-cinema-crimson hover:bg-cinema-crimsonHover text-white font-bold text-sm px-5 py-2.5 rounded-lg transition shadow-[0_0_20px_rgba(220,38,38,0.28)]"
-            >
-              Baixar legenda (.zip)
-            </a>
-          </div>
-        </div>
+        <!-- Ações -->
+        <div id="modalActions" class="flex flex-wrap items-center gap-2.5 mt-auto pt-2"></div>
       </div>
     </div>
   </div>
@@ -471,6 +342,7 @@
        6. DADOS DOS 8 FILMES E LÓGICA INTERATIVA
        ========================================================= -->
   <script>
+    // Cada filme pode combinar múltiplos selos (Shudder, Screambox, VOD, Fantasia, Sitges, Screamfest, TIFF, SXSW, Sundance, Blumhouse, A24, NEON, Cult)
     const LEGENDAS = [
       {
         titulo: "Split Rock",
@@ -479,17 +351,13 @@
         circuito: "Shudder",
         selos: ["Shudder", "VOD", "Fantasia"],
         nota: "",
-        dataLancamento: "",
-        pais: "CA",
-        generos: "Terror, Suspense",
-        duracao: "1h 38m",
         tags: ["Tenso", "Sem lançamento BR"],
         tamanho: "37,78 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
         sinopse: "Os geólogos e namorados Lauren (Clark Backo) e Ben (Drew Ray Tanner) investigam uma anomalia nas formações rochosas das Badlands canadenses e desenterram uma pedra magnética misteriosa. Ao lado da colega Sam (Olivia Luccardi) e do estagiário Trevor (Graham Verchere), eles acabam libertando uma força antiga e destrutiva, desencadeando horrores cada vez maiores.",
-        poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/4U0lQycHLq6jQskj0aZngV57wiY.jpg",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/4U0lQycHLq6jQskj0aZngV57wiY.jpg",
         arquivo: "legendas/Split.Rock.2026.PT-BR.zip"
       },
       {
@@ -499,17 +367,13 @@
         circuito: "Sitges",
         selos: ["Sitges", "TIFF", "VOD"],
         nota: "",
-        dataLancamento: "",
-        pais: "JP",
-        generos: "Ficção científica, Thriller, Terror",
-        duracao: "1h 22m",
         tags: ["Psicológico", "Festival"],
         tamanho: "39,10 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
         sinopse: "A estudante Ai (Anna Yamada) vê seu mundo desabar quando uma mentalidade de culto se espalha pela escola, transformando colegas em seguidores sem vontade própria. Ao lado do aluno transferido Yu (Yuzu Aoki), ela tenta resistir ao diretor fanático (Pierre Taki) e à formação humana que começa a dominar a cidade.",
-        poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/pGFwsjc8hybMa0EKeFrIJAs5k12.jpg",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/pGFwsjc8hybMa0EKeFrIJAs5k12.jpg",
         arquivo: "legendas/New.Group.2025.PT-BR.zip"
       },
       {
@@ -519,17 +383,13 @@
         circuito: "Shudder",
         selos: ["Shudder", "Sundance", "Sitges"],
         nota: "",
-        dataLancamento: "",
-        pais: "NZ / UK",
-        generos: "Terror, Histórico",
-        duracao: "1h 29m",
         tags: ["Folk Horror", "Sombrio"],
         tamanho: "26,17 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
         sinopse: "Em 1859, a jovem maori Mary Stevens (Ariāna Osborne) viaja da Nova Zelândia à Inglaterra vitoriana em busca da verdade sobre sua família. Na mansão de Nathaniel Cole (Toby Stephens), ela aceita trabalhar como governanta e passa a ser assombrada pelos crimes cometidos contra seu povo.",
-        poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/tD9yi1i2t6cgXDrqaBRzjUy7bEX.jpg",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/tD9yi1i2t6cgXDrqaBRzjUy7bEX.jpg",
         arquivo: "legendas/Marama.2026.PT-BR.zip"
       },
       {
@@ -539,17 +399,13 @@
         circuito: "SXSW",
         selos: ["VOD", "SXSW", "Fantasia"],
         nota: "",
-        dataLancamento: "",
-        pais: "FI",
-        generos: "Terror, Comédia, Suspense",
-        duracao: "1h 32m",
         tags: ["Inverno", "Suspense"],
         tamanho: "41,67 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
         sinopse: "A adolescente Johanna (Anni Iikkanen), obcecada por romances de vampiro, passa a véspera de Natal com a família na Finlândia. O Papai Noel contratado para a visita é Martti (Hannu-Pekka Björkman), um vampiro de 49 anos que usa a fantasia para ser convidado a entrar nas casas das vítimas.",
-        poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/xe43Kvbi10VSMeOgqblZfldTqA7.jpg",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/xe43Kvbi10VSMeOgqblZfldTqA7.jpg",
         arquivo: "legendas/Red.Snow.2026.PT-BR.zip"
       },
       {
@@ -559,17 +415,13 @@
         circuito: "VOD",
         selos: ["VOD", "Sundance"],
         nota: "",
-        dataLancamento: "",
-        pais: "US",
-        generos: "Terror, Slasher, Drama",
-        duracao: "1h 23m",
         tags: ["Indie", "Sem lançamento BR"],
         tamanho: "34,67 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
         sinopse: "A jovem atriz Sue Sellington (Scarlett DeMeo) sonha com o sucesso em Hollywood e participa de um retiro de atuação num local remoto. Lá, ela cruza o caminho de Sam (Tommy O'Brien), um ator fracassado disposto a explorar sua ambição, e do sinistro Long Nail Nelly (David Howard Thornton).",
-        poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/fqa1cvsxgY950snlJJskoyuiOB.jpg",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/fqa1cvsxgY950snlJJskoyuiOB.jpg",
         arquivo: "legendas/Hollywoods.2026.PT-BR.zip"
       },
       {
@@ -579,17 +431,13 @@
         circuito: "Cult",
         selos: ["Cult", "Fantasia"],
         nota: "",
-        dataLancamento: "",
-        pais: "JP",
-        generos: "Terror, Mistério, Fantasia",
-        duracao: "1h 30m",
         tags: ["J-Horror", "Surreal", "Cult"],
         tamanho: "35,46 KB",
         fps: "23.976 fps",
         release: "BluRay",
         status: "Revisada PT-BR",
         sinopse: "Na cidadezinha de Kurouzu, a estudante Kirie Goshima (Eriko Hatsune) e o namorado Shuichi Saito (Fhi Fan) percebem que uma obsessão por espirais está tomando conta dos moradores. Baseado no mangá de Junji Ito, o fenômeno passa a deformar corpos, objetos e a própria cidade.",
-        poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/xmJJEMDLu3nypUeu3rxBxNZVhes.jpg",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/xmJJEMDLu3nypUeu3rxBxNZVhes.jpg",
         arquivo: "legendas/Spiral.Uzumaki.2000.PT-BR.zip"
       },
       {
@@ -599,17 +447,13 @@
         circuito: "Screambox",
         selos: ["Screambox", "Screamfest", "VOD"],
         nota: "",
-        dataLancamento: "",
-        pais: "CA",
-        generos: "Terror, Sobrenatural",
-        duracao: "1h 33m",
         tags: ["Sobrenatural", "Perturbador"],
         tamanho: "49,80 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
         sinopse: "Gino (Marc Bendavid) tenta sobreviver ao jantar de Natal da família ítalo-canadense ao lado da ex-namorada Rene (Shailene Garnett). A celebração vira um pesadelo quando a avó Pina (Jacqueline Robbins), morta há três anos, retorna dos mortos para iniciar uma matança.",
-        poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/1DROYMk5RCQBHGPDmbMRSDinlEW.jpg",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/1DROYMk5RCQBHGPDmbMRSDinlEW.jpg",
         arquivo: "legendas/Unholy.Night.2026.PT-BR.zip"
       },
       {
@@ -619,24 +463,19 @@
         circuito: "Screambox",
         selos: ["Screambox", "VOD", "Screamfest"],
         nota: "",
-        dataLancamento: "",
-        pais: "US",
-        generos: "Terror, Drama",
-        duracao: "1h 40m",
         tags: ["Terror", "Atmosférico"],
         tamanho: "66,30 KB",
         fps: "23.976 fps",
         release: "WEB-DL",
         status: "Revisada PT-BR",
         sinopse: "O estudante Isaac Stecker (Idris Veliu) é atormentado por visões dos mortos, o que o torna um excluído na escola e abala sua família. Sua única amiga, Katharine (Lexi Graves), tenta ajudá-lo, mas um misterioso aluno novo (David Howard Thornton) o empurra a ceder ao demônio que tenta dominá-lo.",
-        poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/qQz0xgFTwZ3XJr6MrgyVf0RcJ29.jpg",
+        poster: "https://image.tmdb.org/t/p/w600_and_h900_face/qQz0xgFTwZ3XJr6MrgyVf0RcJ29.jpg",
         arquivo: "legendas/The.Dead.Place.2026.PT-BR.zip"
       }
     ];
 
     let activeFilter = "todos";
     let currentView = "grid";
-    let activeModalItem = null;
 
     const gridView = document.getElementById("gridView");
     const tableView = document.getElementById("tableView");
@@ -649,7 +488,6 @@
     const btnGrid = document.getElementById("btnGrid");
     const btnTable = document.getElementById("btnTable");
     const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalDownloadLink = document.getElementById("modalDownloadLink");
     const toast = document.getElementById("toast");
 
     let toastTimer = null;
@@ -666,7 +504,7 @@
 
     function escapeHtml(str) {
       const div = document.createElement("div");
-      div.textContent = String(str ?? "");
+      div.textContent = str;
       return div.innerHTML;
     }
 
@@ -674,19 +512,31 @@
       activeFilter = filterValue;
       document.querySelectorAll(".pill").forEach((b) => {
         const isTarget = b.dataset.filter === filterValue;
-        const basePad = b.dataset.filter === "todos" ? "px-3.5 py-1.5" : "px-3 py-1";
-        b.className = isTarget
-          ? `pill ${basePad} rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]`
-          : `pill ${basePad} rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white`;
+        if (isTarget) {
+          b.className =
+            filterValue === "todos"
+              ? "pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]"
+              : "pill px-3 py-1 rounded-full text-xs font-bold border transition border-cinema-crimson bg-cinema-crimson text-white shadow-[0_0_14px_rgba(220,38,38,0.28)]";
+        } else {
+          b.className =
+            b.dataset.filter === "todos"
+              ? "pill px-3.5 py-1.5 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white"
+              : "pill px-3 py-1 rounded-full text-xs font-semibold border transition border-cinema-border bg-cinema-bg/80 text-zinc-300 hover:border-cinema-crimson hover:text-white";
+        }
       });
 
-      clearFilterBtn.classList.toggle("hidden", activeFilter === "todos");
+      if (activeFilter !== "todos") {
+        clearFilterBtn.classList.remove("hidden");
+      } else {
+        clearFilterBtn.classList.add("hidden");
+      }
+
       render();
     }
 
-    function posterMarkup(item, fitClass = "object-cover") {
+    function posterMarkup(item) {
       if (item.poster && item.poster.trim() !== "") {
-        return `<img src="${escapeHtml(item.poster)}" alt="Pôster de ${escapeHtml(item.titulo)}" loading="lazy" class="w-full h-full ${fitClass}" />`;
+        return `<img src="${escapeHtml(item.poster)}" alt="Pôster de ${escapeHtml(item.titulo)}" loading="lazy" class="w-full h-full object-cover" />`;
       }
       const primarySelo = (item.selos && item.selos[0]) || item.circuito || "";
       return `
@@ -710,16 +560,15 @@
         const matchFilter =
           activeFilter === "todos" ||
           item.circuito === activeFilter ||
-          selos.includes(activeFilter);
+          selos.includes(activeFilter) || item.tags.includes(activeFilter);
 
         const matchQuery =
           !q ||
           item.titulo.toLowerCase().includes(q) ||
           String(item.ano).includes(q) ||
-          (item.diretor || "").toLowerCase().includes(q) ||
-          (item.circuito || "").toLowerCase().includes(q) ||
+          item.circuito.toLowerCase().includes(q) ||
           selos.some((s) => s.toLowerCase().includes(q)) ||
-          (item.tags || []).some((t) => t.toLowerCase().includes(q));
+          item.tags.some((t) => t.toLowerCase().includes(q)) || item.diretor.toLowerCase().includes(q) || item.sinopse.toLowerCase().includes(q);
 
         return matchFilter && matchQuery;
       });
@@ -730,10 +579,9 @@
         list.sort((a, b) => b.ano - a.ano);
       } else if (sortBy === "nota") {
         list.sort((a, b) => (parseFloat(b.nota) || 0) - (parseFloat(a.nota) || 0));
-      } else {
-        list.sort((a, b) => b.ano - a.ano || a.titulo.localeCompare(b.titulo, "pt-BR"));
       }
 
+      if (sortBy === "recentes") list.sort((a,b) => b.ano-a.ano);
       return list;
     }
 
@@ -771,6 +619,7 @@
                   <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
                     ${posterMarkup(item)}
                   </div>
+                  <!-- Badges de canto -->
                   <div class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1 z-10">
                     <span class="inline-block text-[10px] font-extrabold tracking-wider uppercase px-2 py-0.5 rounded bg-cinema-crimson text-white shadow">
                       PT-BR
@@ -797,13 +646,13 @@
                 </div>
 
                 <div class="p-3.5 flex flex-col gap-1.5 flex-1">
-                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-cinema-crimsonHover transition-colors">
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-cinema-crimsonHover transition-colors truncate">
                     ${escapeHtml(item.titulo)}
                   </h3>
                   <p class="text-xs text-zinc-500">
-                    ${item.ano}${item.duracao ? ` • ${escapeHtml(item.duracao)}` : ""} • ${escapeHtml(item.release)} • ${escapeHtml(item.tamanho)}
+                    ${item.ano} • ${escapeHtml(item.release)} • ${escapeHtml(item.tamanho)}
                   </p>
-                  <p class="text-xs text-zinc-400">Direção: ${escapeHtml(item.diretor || "—")}</p>
+                  <p class="text-xs text-zinc-400">Direção: ${escapeHtml(item.diretor)}</p>
                   <p class="text-sm text-zinc-300 leading-relaxed synopsis-card">${escapeHtml(item.sinopse)}</p>
                   <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
                     ${item.tags
@@ -830,7 +679,6 @@
               <tr data-idx="${idx}" class="hover:bg-red-600/5 transition-colors cursor-pointer">
                 <td class="px-4 py-3.5 font-bold text-white">${escapeHtml(item.titulo)}</td>
                 <td class="px-3 py-3.5 text-zinc-300 font-mono text-xs">${item.ano}</td>
-                <td class="px-3 py-3.5 text-zinc-300 text-xs">${escapeHtml(item.diretor || "—")}</td>
                 <td class="px-3 py-3.5">
                   <div class="flex flex-wrap gap-1">
                     ${selos
@@ -854,8 +702,8 @@
                   <a
                     href="${escapeHtml(item.arquivo)}"
                     download
-                    data-toast-title="${escapeHtml(item.titulo)}"
-                    class="zip-download inline-block bg-cinema-crimson hover:bg-cinema-crimsonHover text-white text-xs font-bold px-3 py-1.5 rounded-md transition"
+                    onclick="event.stopPropagation(); showToast('Download iniciado: ${escapeHtml(item.titulo)} (.zip)');"
+                    class="inline-block bg-cinema-crimson hover:bg-cinema-crimsonHover text-white text-xs font-bold px-3 py-1.5 rounded-md transition"
                   >
                     Baixar .zip
                   </a>
@@ -868,45 +716,10 @@
     }
 
     function openModal(item) {
-      activeModalItem = item;
       const selos = item.selos || [item.circuito];
-
-      const bgEl = document.getElementById("modalBackdropBg");
-      if (item.poster && item.poster.trim() !== "") {
-        bgEl.style.backgroundImage = `url("${item.poster.replace(/"/g, "%22")}")`;
-      } else {
-        bgEl.style.backgroundImage = "none";
-      }
-
-      document.getElementById("modalPoster").innerHTML = posterMarkup(item, "object-cover");
+      document.getElementById("modalPoster").innerHTML = posterMarkup(item);
       document.getElementById("modalTitle").textContent = item.titulo;
-      document.getElementById("modalYear").textContent = `(${item.ano})`;
-
-      const metaParts = [
-        item.diretor ? `Direção: ${item.diretor}` : "",
-        item.dataLancamento || "",
-        item.pais || "",
-        item.generos || "",
-        item.duracao || "",
-      ].filter(Boolean);
-      document.getElementById("modalSub").textContent = metaParts.join(" • ");
-
-      const ratingWrap = document.getElementById("modalRatingWrap");
-      const numericRating = parseFloat(item.nota);
-      if (!Number.isNaN(numericRating) && numericRating > 0) {
-        const clamped = Math.max(0, Math.min(100, numericRating));
-        const circumference = 2 * Math.PI * 18;
-        const offset = circumference - (circumference * clamped) / 100;
-        document.getElementById("modalRatingText").textContent = `${Math.round(clamped)}%`;
-        const bar = document.getElementById("modalRatingBar");
-        bar.setAttribute("stroke-dasharray", circumference.toFixed(1));
-        bar.setAttribute("stroke-dashoffset", offset.toFixed(1));
-        ratingWrap.classList.remove("hidden");
-        ratingWrap.classList.add("flex");
-      } else {
-        ratingWrap.classList.add("hidden");
-        ratingWrap.classList.remove("flex");
-      }
+      document.getElementById("modalSub").textContent = `${item.ano} • Direção: ${item.diretor} • ${selos.join(" • ")}${item.nota ? ` • ★ ${item.nota}` : ""}`;
 
       document.getElementById("modalSelos").innerHTML = selos
         .map(
@@ -928,7 +741,6 @@
             `<span class="text-xs text-zinc-300 bg-white/5 border border-cinema-border px-2.5 py-0.5 rounded">${escapeHtml(t)}</span>`
         )
         .join("");
-
       document.getElementById("modalSynopsis").textContent = item.sinopse;
       document.getElementById("modalTech").innerHTML = `
         <div>
@@ -948,9 +760,17 @@
           <div class="font-semibold text-emerald-400 mt-0.5">${escapeHtml(item.status)}</div>
         </div>
       `;
+      document.getElementById("modalActions").innerHTML = `
+        <a
+          href="${escapeHtml(item.arquivo)}"
+          download
+          onclick="showToast('Download iniciado: ${escapeHtml(item.titulo)} (.zip)');"
+          class="inline-flex items-center justify-center gap-2 bg-cinema-crimson hover:bg-cinema-crimsonHover text-white font-bold text-sm px-5 py-2.5 rounded-lg transition shadow-[0_0_20px_rgba(220,38,38,0.28)]"
+        >
+          Baixar legenda (.zip)
+        </a>
 
-      modalDownloadLink.href = item.arquivo;
-      modalDownloadLink.dataset.toastTitle = item.titulo;
+      `;
 
       modalBackdrop.classList.remove("hidden");
       document.body.classList.add("overflow-hidden");
@@ -959,18 +779,11 @@
     function closeModal() {
       modalBackdrop.classList.add("hidden");
       document.body.classList.remove("overflow-hidden");
-      activeModalItem = null;
     }
 
+    // Event Listeners
     document.addEventListener("click", (e) => {
-      const zipLink = e.target.closest("a.zip-download");
-      if (zipLink) {
-        e.stopPropagation();
-        const title = zipLink.dataset.toastTitle || "legenda";
-        showToast(`Download iniciado: ${title} (.zip)`);
-        return;
-      }
-
+      // Clique em selo dentro do modal fecha o modal e filtra
       const modalSeloBtn = e.target.closest("[data-modal-selo]");
       if (modalSeloBtn) {
         const target = modalSeloBtn.dataset.modalSelo;
@@ -979,6 +792,7 @@
         return;
       }
 
+      // Clique em badge de selo no card/tabela filtra sem abrir modal
       const seloBtn = e.target.closest("[data-selo-filter]");
       if (seloBtn) {
         e.stopPropagation();
@@ -989,12 +803,6 @@
       const card = e.target.closest("[data-idx]");
       if (card) {
         openModal(LEGENDAS[Number(card.dataset.idx)]);
-      }
-    });
-
-    modalDownloadLink.addEventListener("click", () => {
-      if (activeModalItem) {
-        showToast(`Download iniciado: ${activeModalItem.titulo} (.zip)`);
       }
     });
 
@@ -1038,6 +846,21 @@
     searchInput.addEventListener("input", render);
     sortSelect.addEventListener("change", render);
 
+    // Filtros editoriais: só exibem opções com títulos associados no acervo.
+    const groups = [
+      ["Plataformas e distribuidoras", ["Shudder","Screambox","VOD","A24","NEON","Blumhouse","IFC Films / IFC Midnight","Magnet Releasing","RLJE Films","XYZ Films","Dark Sky Films","Well Go USA","Epic Pictures / Dread","Bloody Disgusting","Tubi"]],
+      ["Festivais", ["Fantasia","Sitges","Screamfest","TIFF","SXSW","Sundance","Fantastic Fest","FrightFest","Overlook Film Festival","Beyond Fest","Brussels International Fantastic Film Festival","Tribeca","BFI London Film Festival – Cult"]],
+      ["Gêneros e estilos", [...new Set(LEGENDAS.flatMap(x=>x.tags))].sort((a,b)=>a.localeCompare(b,"pt-BR"))]
+    ];
+    const filterRoot = document.getElementById("filterPills");
+    const available = new Set(LEGENDAS.flatMap(x=>[x.circuito,...x.selos,...x.tags]));
+    filterRoot.innerHTML = '<button type="button" class="pill" data-filter="todos">Todos</button>' + groups.map(([name,values])=>{
+      const present=values.filter(v=>available.has(v));
+      return present.length ? `<div class="filter-group"><strong>${escapeHtml(name)}</strong><div>${present.map(v=>`<button type="button" class="pill" data-filter="${escapeHtml(v)}">${escapeHtml(v)}</button>`).join("")}</div></div>` : "";
+    }).join("");
+    filterRoot.querySelectorAll(".pill").forEach(btn=>btn.addEventListener("click",()=>setFilter(btn.dataset.filter)));
+    setFilter("todos");
+    // Renderização inicial
     render();
   </script>
 </body>

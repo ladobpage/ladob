@@ -119,7 +119,7 @@
     }
     .modal-animate { animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-    .hidden { display: none !important; }
+    
     #modalPoster { align-self: stretch; }
     #modalPoster img { width:100%; height:100%; max-height:80vh; object-fit:contain; }
     #gridView article { border-radius: 14px; }
@@ -144,6 +144,9 @@
     #gridView article .synopsis-card {display:block;-webkit-line-clamp:unset;overflow:visible}
     #gridView article .poster-ratio img {object-fit:cover}
     :focus-visible {outline:2px solid #ef4444;outline-offset:3px}
+  .fita{background:#e9e4d4;color:#17181c;padding:10px 12px 10px 16px;border-left:10px solid #dc2626;flex:1;font-size:.75rem}
+    .fita h3{font-weight:800;font-size:.95rem;line-height:1.25;margin-bottom:2px}
+    .fita .tec{font-family:ui-monospace,monospace;border-top:1px solid #17181c55;margin-top:6px;padding-top:4px}
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-red-600/30 selection:text-red-200">
@@ -158,20 +161,6 @@
           <span class="block text-[10px] font-semibold text-zinc-400 tracking-widest">LEGENDAS PT-BR</span>
         </span>
       </a>
-
-      <!-- Busca centralizada no desktop -->
-      <div class="hidden md:block relative flex-1 max-w-md mx-4">
-        <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input
-          type="search"
-          id="headerSearchInput"
-          placeholder="Buscar filme, diretor ou ano..."
-          class="w-full bg-cinema-surface border border-cinema-border rounded-full pl-10 pr-4 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cinema-crimson focus:ring-2 focus:ring-red-600/20 transition"
-        />
-      </div>
 
       <div class="flex items-center gap-3 shrink-0">
         <a
@@ -192,19 +181,9 @@
 
   <!-- HERO, BUSCA, ORDENAÇÃO E FILTROS -->
   <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-10 pb-6">
-    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-cinema-crimsonHover mb-3">
-      <span class="w-2 h-2 rounded-full bg-cinema-crimson"></span> ACERVO LADO B · LEGENDAS PT-BR
-    </div>
+    
     <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white max-w-4xl mb-3">Cinema de gênero além do circuito comercial.</h1>
     <p class="text-sm sm:text-base text-zinc-300 max-w-3xl leading-relaxed mb-5">Uma curadoria independente de legendas em português brasileiro para descobrir o melhor do terror, do suspense e do cinema fantástico internacional. Explore os títulos, consulte as informações técnicas e baixe a legenda compatível com seu release.</p>
-    <details class="curation mb-6"><summary>Conheça nossa curadoria e os critérios de seleção</summary>
-      <div class="curation-content">
-      <h2>O que selecionamos</h2><p>Priorizamos produções independentes e internacionais, especialmente lançamentos de 2025 e 2026, com potencial de interesse para o público brasileiro de cinema de gênero. Buscamos obras sem lançamento comercial oficial no Brasil e, quando possível verificar, sem legendas oficiais em PT-BR. A disponibilidade pode mudar com o tempo. Clássicos cult e outros gêneros também podem integrar o acervo.</p>
-      <h2>Como as legendas são escolhidas</h2><p>Consideramos a disponibilidade de legendas de referência em inglês ou outros idiomas para tradução. As legendas publicadas passam por revisão e sincronização. Confira o release e o FPS antes de baixar: versões diferentes do mesmo filme podem exigir ajustes.</p>
-      <h2>Nosso universo</h2><p>Da atmosfera do terror sobrenatural e cósmico ao folk horror, slasher, body horror, terror psicológico, religioso, ocultista, de criaturas, experimental, antológico e found footage. Também exploramos comédia de horror, suspense psicológico, thrillers de sobrevivência, ficção científica sombria e cinema cult e underground. Outros gêneros são identificados individualmente.</p>
-      <h2>Plataformas e distribuidoras de referência</h2><p>Shudder, Screambox, VOD e lançamentos digitais, A24, NEON, Blumhouse, IFC Films / IFC Midnight, Magnet Releasing, RLJE Films, XYZ Films, Dark Sky Films, Well Go USA, Epic Pictures / Dread, Bloody Disgusting e Tubi.</p>
-      <h2>Festivais de referência</h2><p>Fantasia, Sitges, Screamfest, TIFF – Midnight Madness, SXSW – Midnighters, Sundance, Fantastic Fest, FrightFest, Overlook Film Festival, Beyond Fest, Brussels International Fantastic Film Festival, Tribeca e BFI London Film Festival – Cult.</p>
-      <p class="muted">As referências orientam a pesquisa editorial e não indicam afiliação, patrocínio ou participação de todos os títulos nesses circuitos. O Lado B disponibiliza apenas arquivos de legenda, não vídeos ou torrents.</p></div></details>
 
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
       <div class="relative flex-1 max-w-xl">
@@ -229,7 +208,7 @@
           <option value="recentes">Mais recentes</option>
           <option value="titulo">Título A-Z</option>
           <option value="ano">Ano</option>
-          <option value="nota">Maior aprovação (%)</option>
+          <option value="nota">Maior nota (%)</option>
         </select>
 
         <div class="inline-flex bg-cinema-surface border border-cinema-border rounded-lg p-1" role="group" aria-label="Alternar visualização">
@@ -280,7 +259,7 @@
               <th class="px-4 py-3.5">Título</th>
               <th class="px-3 py-3.5">Ano</th>
               <th class="px-3 py-3.5">Duração</th>
-              <th class="px-3 py-3.5">Aprovação</th>
+              <th class="px-3 py-3.5">Nota</th>
               <th class="px-3 py-3.5">Circuitos / Selos</th>
               <th class="px-3 py-3.5">Release / FPS</th>
               <th class="px-3 py-3.5">Tamanho</th>
@@ -296,6 +275,15 @@
       <p class="text-sm font-semibold text-zinc-300">Nenhuma legenda encontrada.</p>
       <p class="text-xs text-zinc-500 mt-1">Tente outro termo de busca ou limpe os filtros para explorar todo o acervo.</p>
     </div>
+
+    <details class="curation mb-6"><summary>Conheça nossa curadoria e os critérios de seleção</summary>
+      <div class="curation-content">
+      <h2>O que selecionamos</h2><p>Priorizamos produções independentes e internacionais, especialmente lançamentos de 2025 e 2026, com potencial de interesse para o público brasileiro de cinema de gênero. Buscamos obras sem lançamento comercial oficial no Brasil e, quando possível verificar, sem legendas oficiais em PT-BR. A disponibilidade pode mudar com o tempo. Clássicos cult e outros gêneros também podem integrar o acervo.</p>
+      <h2>Como as legendas são escolhidas</h2><p>Consideramos a disponibilidade de legendas de referência em inglês ou outros idiomas para tradução. As legendas publicadas passam por revisão e sincronização. Confira o release e o FPS antes de baixar: versões diferentes do mesmo filme podem exigir ajustes.</p>
+      <h2>Nosso universo</h2><p>Da atmosfera do terror sobrenatural e cósmico ao folk horror, slasher, body horror, terror psicológico, religioso, ocultista, de criaturas, experimental, antológico e found footage. Também exploramos comédia de horror, suspense psicológico, thrillers de sobrevivência, ficção científica sombria e cinema cult e underground. Outros gêneros são identificados individualmente.</p>
+      <h2>Plataformas e distribuidoras de referência</h2><p>Shudder, Screambox, VOD e lançamentos digitais, A24, NEON, Blumhouse, IFC Films / IFC Midnight, Magnet Releasing, RLJE Films, XYZ Films, Dark Sky Films, Well Go USA, Epic Pictures / Dread, Bloody Disgusting e Tubi.</p>
+      <h2>Festivais de referência</h2><p>Fantasia, Sitges, Screamfest, TIFF – Midnight Madness, SXSW – Midnighters, Sundance, Fantastic Fest, FrightFest, Overlook Film Festival, Beyond Fest, Brussels International Fantastic Film Festival, Tribeca e BFI London Film Festival – Cult.</p>
+      <p class="muted">As referências orientam a pesquisa editorial e não indicam afiliação, patrocínio ou participação de todos os títulos nesses circuitos. O Lado B disponibiliza apenas arquivos de legenda, não vídeos ou torrents.</p></div></details>
   </main>
 
   <!-- MODAL DE DETALHES -->
@@ -345,6 +333,7 @@
   <footer class="border-t border-cinema-border bg-cinema-surface/40 px-4 sm:px-6 py-7 text-center text-xs text-zinc-500">
     <p>
       <strong class="text-zinc-300">Lado B</strong> — Acervo independente de legendas PT-BR. Não hospedamos filmes, torrents ou arquivos de vídeo.
+      <br>Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
     </p>
   </footer>
 
@@ -352,26 +341,6 @@
   <script>
     const GITHUB_REPO = "ladobpage/ladob";
     const GITHUB_FOLDER = "legendas";
-    const OMDB_API_KEY = "b5399439";
-    const TMDB_API_KEY = "67d07bb15caedaeaf0614464c67edb90";
-    const DEFAULT_AUTO_SYNOPSIS = "Legenda detectada automaticamente na pasta legendas/ do GitHub.";
-
-    // Tradução simples de gêneros do OMDb caso o TMDB não retorne
-    const GENRE_PT_MAP = {
-      Horror: "Terror",
-      Thriller: "Suspense",
-      Mystery: "Mistério",
-      Drama: "Drama",
-      Comedy: "Comédia",
-      Fantasy: "Fantasia",
-      "Sci-Fi": "Ficção Científica",
-      Action: "Ação",
-      Crime: "Crime",
-      Adventure: "Aventura",
-      Romance: "Romance"
-    };
-
-    // Conversão da classificação EUA (MPAA) -> Brasil (DJCTQ)
     const US_TO_BR_RATING = {
       "G": "L",
       "TV-G": "L",
@@ -651,8 +620,8 @@
         <div
           class="rating-ring absolute top-2.5 right-2.5 z-10"
           style="--pct:${num}; --ring-color:${color};"
-          title="Aprovação: ${num}%"
-          aria-label="Aprovação ${num}%"
+          title="Nota: ${num}%"
+          aria-label="Nota ${num}%"
         >
           <span>${num}<small>%</small></span>
         </div>
@@ -685,45 +654,9 @@
       return `${kb.toFixed(2).replace(".", ",")} KB`;
     }
 
-    function normalizeTitleKey(str) {
-      return String(str || "")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/^legendas\//, "")
-        .replace(/\.(zip|srt)$/, "")
-        .replace(/pt[-_.\s]?br/g, "")
-        .replace(/\b(19|20)\d{2}\b/g, "")
-        .replace(/[^a-z0-9]/g, "");
-    }
-
-    function formatRuntimeMinutes(mins) {
-      const mTotal = parseInt(mins, 10);
-      if (isNaN(mTotal) || mTotal <= 0) return "";
-      const h = Math.floor(mTotal / 60);
-      const m = mTotal % 60;
-      return h > 0 ? `${h}h ${m}min` : `${m}min`;
-    }
-
-    function parseFilename(filename) {
-      const semExt = filename.replace(/\.(zip|srt)$/i, "");
-      const match = semExt.match(/^(.*?)\.?((?:19|20)\d{2})(?:\.PT-BR)?$/i);
-      if (match) {
-        return {
-          titulo: match[1].replace(/[._]+/g, " ").trim() || semExt,
-          ano: Number(match[2])
-        };
-      }
-      return {
-        titulo: semExt.replace(/[._]+/g, " ").replace(/\bPT-BR\b/i, "").trim(),
-        ano: new Date().getFullYear()
-      };
-    }
-
     // Garante sempre 2 selos na capa (festival / streaming / VOD / Cult)
     function getCoverSelos(item) {
       const list = [...new Set([...(item.selos || []), item.circuito].filter(Boolean))];
-      if (list.length === 0) return ["VOD", "Indie"];
-      if (list.length === 1) return [list[0], list[0] === "VOD" ? "Indie" : "VOD"];
       return list.slice(0, 2);
     }
 
@@ -743,254 +676,44 @@
       setFilter(activeFilter);
     }
 
-    // 1. Lê a pasta legendas/ no GitHub sem duplicar filmes já cadastrados
-    async function syncFromGitHub() {
+    const chave = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/^legendas\//, "").replace(/\.(zip|srt)$/, "")
+      .replace(/^(.+)[._ ](19|20)\d\d.*$/, "$1").replace(/[^a-z0-9]/g, "");
+    const slug = item => `${chave(item.titulo)}-${item.ano}`;
+
+    function incluir(nome, dados = {}, bytes) {
+      const k = chave(nome);
+      let item = LEGENDAS.find(i => chave(i.arquivo) === k || chave(i.titulo) === k);
+      if (!item) {
+        const base = nome.replace(/\.(zip|srt)$/i, "");
+        const m = base.match(/^(.+)[._ ]((?:19|20)\d\d)(.*)$/);
+        const resto = m ? m[3] : "";
+        item = {
+          titulo: (m ? m[1] : base).replace(/[._]+/g, " "), ano: m ? Number(m[2]) : "",
+          diretor: "", duracao: "", circuito: "", selos: [], tags: [], nota: "", classificacao: "",
+          release: (resto.match(/WEB-?DL|WEB-?Rip|Blu-?Ray|HDRip|DVDRip/i) || ["não informado"])[0],
+          fps: (resto.match(/(23\.976|29\.97|24|25|30)\s?fps/i) || ["não informado"])[0],
+          status: "", sinopse: "", poster: "", tamanho: "", arquivo: ""
+        };
+        LEGENDAS.push(item);
+      }
+      for (const [c, v] of Object.entries(dados)) if (!item[c] || !item[c].length) item[c] = v;
+      item.arquivo = `${GITHUB_FOLDER}/${nome}`;
+      if (bytes && (!item.tamanho || item.tamanho.includes("--"))) item.tamanho = formatBytes(bytes);
+    }
+
+    async function carregar() {
       try {
-        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FOLDER}`);
-        if (!res.ok) return;
-        const files = await res.json();
-        if (!Array.isArray(files)) return;
-
-        const validFiles = files.filter(file => file.type === "file" && /\.(zip|srt)$/i.test(file.name));
-        let changed = false;
-        let addedCount = 0;
-
-        const existingKeys = new Set();
-        LEGENDAS.forEach(item => {
-          const titleKey = normalizeTitleKey(item.titulo);
-          const fileKey = normalizeTitleKey(item.arquivo);
-          existingKeys.add(titleKey);
-          existingKeys.add(fileKey);
-
-          const match = validFiles.find(f => {
-            const fKey = normalizeTitleKey(f.name);
-            return fKey === titleKey || fKey === fileKey;
-          });
-          if (match) {
-            const realPath = `${GITHUB_FOLDER}/${match.name}`;
-            if (item.arquivo !== realPath) {
-              item.arquivo = realPath;
-              changed = true;
-            }
-            if (!item.tamanho || item.tamanho.includes("--")) {
-              item.tamanho = formatBytes(match.size);
-              changed = true;
-            }
-          }
-        });
-
-        validFiles.forEach(file => {
-          const fKey = normalizeTitleKey(file.name);
-          if (existingKeys.has(fKey)) return;
-
-          const info = parseFilename(file.name);
-          LEGENDAS.push({
-            titulo: info.titulo,
-            diretor: "A definir",
-            ano: info.ano,
-            duracao: "",
-            circuito: "VOD",
-            selos: ["VOD", "Indie"],
-            nota: "",
-            classificacao: "",
-            tags: ["Terror"],
-            tamanho: formatBytes(file.size),
-            fps: "23.976 fps",
-            release: "WEB-DL",
-            status: "Revisada PT-BR",
-            sinopse: DEFAULT_AUTO_SYNOPSIS,
-            poster: "",
-            arquivo: `${GITHUB_FOLDER}/${file.name}`
-          });
-          existingKeys.add(fKey);
-          addedCount++;
-          changed = true;
-        });
-
-        if (changed) {
-          if (addedCount > 0) buildFilterPills();
-          render();
-          if (addedCount > 0) {
-            showToast(`${addedCount} nova(s) legenda(s) detectada(s) do GitHub!`);
-          }
-        }
-      } catch (err) {
-        console.warn("Não foi possível verificar novas legendas no GitHub:", err);
-      }
-    }
-
-    // Consulta TMDB — retorna créditos, IDs externos, keywords e release_dates (certificação EUA/BR)
-    async function fetchTmdbData(item) {
-      if (!TMDB_API_KEY) return null;
-      const cleanTitle = item.titulo.replace(/\s*\(.*?\)\s*/g, " ").trim();
-      const searchUrls = [
-        `https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}&year=${encodeURIComponent(item.ano)}&language=pt-BR`,
-        `https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}&language=pt-BR`
-      ];
-
-      let movie = null;
-      for (const url of searchUrls) {
-        const res = await fetch(url);
-        if (!res.ok) continue;
-        const data = await res.json();
-        if (data.results && data.results.length > 0) {
-          movie = data.results[0];
-          break;
-        }
-      }
-      if (!movie) return null;
-
-      const detRes = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?api_key=${TMDB_API_KEY}&language=pt-BR&append_to_response=credits,external_ids,keywords,release_dates`);
-      if (!detRes.ok) return null;
-      return await detRes.json();
-    }
-
-    function extractTmdbCertification(tmdb) {
-      if (!tmdb || !tmdb.release_dates || !Array.isArray(tmdb.release_dates.results)) return "";
-      const brEntry = tmdb.release_dates.results.find(r => r.iso_3166_1 === "BR");
-      if (brEntry && Array.isArray(brEntry.release_dates)) {
-        const found = brEntry.release_dates.find(d => d.certification && d.certification.trim() !== "");
-        if (found) return found.certification.trim();
-      }
-      const usEntry = tmdb.release_dates.results.find(r => r.iso_3166_1 === "US");
-      if (usEntry && Array.isArray(usEntry.release_dates)) {
-        const found = usEntry.release_dates.find(d => d.certification && d.certification.trim() !== "");
-        if (found) return found.certification.trim();
-      }
-      return "";
-    }
-
-    // Consulta OMDb (IMDb) — usa primeiro o imdbId exato (se fornecido ou descoberto pelo TMDB)
-    async function fetchOmdbData(item, detectedImdbId) {
-      if (!OMDB_API_KEY) return null;
-      const cleanTitle = item.titulo.replace(/\s*\(.*?\)\s*/g, " ").trim();
-      const exactId = item.imdbId || detectedImdbId;
-      const queries = exactId
-        ? [`i=${encodeURIComponent(exactId)}`, `t=${encodeURIComponent(cleanTitle)}&y=${encodeURIComponent(item.ano)}`]
-        : [`t=${encodeURIComponent(cleanTitle)}&y=${encodeURIComponent(item.ano)}`];
-
-      for (const q of queries) {
-        const res = await fetch(`https://www.omdbapi.com/?apikey=${OMDB_API_KEY}&${q}`);
-        if (!res.ok) continue;
-        const data = await res.json();
-        if (data.Response === "True") return data;
-      }
-      return null;
-    }
-
-    // 2. Busca SIMULTÂNEA (TMDB + OMDb/IMDb) cruzando o ID exato do IMDb e completando sinopse + 3 tags + classificação
-    async function syncMetadata() {
-      let changed = false;
-
-      for (const item of LEGENDAS) {
-        const needsSynopsis = !item.sinopse || item.sinopse === DEFAULT_AUTO_SYNOPSIS;
-        const needsTags = !item.tags || item.tags.length < 3;
-        const needsClassif = !item.classificacao;
-        if (item.duracao && item.nota && item.poster && item.diretor !== "A definir" && !needsSynopsis && !needsTags && !needsClassif) continue;
-
-        try {
-          const tmdb = await fetchTmdbData(item).catch(() => null);
-          const detectedImdbId = tmdb && tmdb.external_ids ? tmdb.external_ids.imdb_id : null;
-          const omdb = await fetchOmdbData(item, detectedImdbId).catch(() => null);
-
-          // Sinopse (prioriza PT-BR do TMDB, depois OMDb)
-          if (needsSynopsis) {
-            if (tmdb && tmdb.overview && tmdb.overview.trim() !== "") {
-              item.sinopse = tmdb.overview.trim();
-              changed = true;
-            } else if (omdb && omdb.Plot && omdb.Plot !== "N/A") {
-              item.sinopse = omdb.Plot.trim();
-              changed = true;
-            }
-          }
-
-          // Classificação indicativa (converte EUA -> BR automaticamente)
-          if (needsClassif) {
-            const tmdbCert = extractTmdbCertification(tmdb);
-            if (tmdbCert && US_TO_BR_RATING[tmdbCert.toUpperCase()]) {
-              item.classificacao = US_TO_BR_RATING[tmdbCert.toUpperCase()];
-              changed = true;
-            } else if (omdb && omdb.Rated && omdb.Rated !== "N/A" && US_TO_BR_RATING[omdb.Rated.toUpperCase()]) {
-              item.classificacao = US_TO_BR_RATING[omdb.Rated.toUpperCase()];
-              changed = true;
-            }
-          }
-
-          // Completa automaticamente até 3 tags usando gêneros do TMDB/OMDb
-          if (needsTags) {
-            const tagSet = new Set(item.tags || []);
-            if (tmdb && Array.isArray(tmdb.genres)) {
-              tmdb.genres.forEach(g => {
-                if (tagSet.size < 3 && g && g.name) tagSet.add(g.name);
-              });
-            }
-            if (omdb && omdb.Genre && omdb.Genre !== "N/A") {
-              omdb.Genre.split(",").map(s => s.trim()).forEach(g => {
-                const pt = GENRE_PT_MAP[g] || g;
-                if (tagSet.size < 3 && pt) tagSet.add(pt);
-              });
-            }
-            if (tagSet.size > (item.tags || []).length) {
-              item.tags = [...tagSet].slice(0, 3);
-              changed = true;
-            }
-          }
-
-          // Aprovação (%)
-          if (!item.nota) {
-            if (omdb && omdb.imdbRating && omdb.imdbRating !== "N/A") {
-              item.nota = `${Math.round(parseFloat(omdb.imdbRating) * 10)}%`;
-              changed = true;
-            } else if (tmdb && tmdb.vote_average && tmdb.vote_average > 0) {
-              item.nota = `${Math.round(tmdb.vote_average * 10)}%`;
-              changed = true;
-            }
-          }
-
-          // Duração
-          if (!item.duracao) {
-            if (omdb && omdb.Runtime && omdb.Runtime !== "N/A") {
-              item.duracao = formatRuntimeMinutes(omdb.Runtime);
-              changed = true;
-            } else if (tmdb && tmdb.runtime && tmdb.runtime > 0) {
-              item.duracao = formatRuntimeMinutes(tmdb.runtime);
-              changed = true;
-            }
-          }
-
-          // Diretor
-          if (item.diretor === "A definir") {
-            const tmdbDir = tmdb && tmdb.credits && tmdb.credits.crew
-              ? tmdb.credits.crew.find(p => p.job === "Director")
-              : null;
-            if (omdb && omdb.Director && omdb.Director !== "N/A") {
-              item.diretor = omdb.Director;
-              changed = true;
-            } else if (tmdbDir && tmdbDir.name) {
-              item.diretor = tmdbDir.name;
-              changed = true;
-            }
-          }
-
-          // Capa (Pôster)
-          if (!item.poster) {
-            if (tmdb && tmdb.poster_path) {
-              item.poster = `https://image.tmdb.org/t/p/w600_and_h900_face${tmdb.poster_path}`;
-              changed = true;
-            } else if (omdb && omdb.Poster && omdb.Poster !== "N/A") {
-              item.poster = omdb.Poster;
-              changed = true;
-            }
-          }
-        } catch (err) {
-          console.warn(`Erro ao buscar metadados de "${item.titulo}":`, err);
-        }
-      }
-
-      if (changed) {
-        buildFilterPills();
-        render();
-      }
+        const r = await fetch("filmes.json", { cache: "no-cache" });
+        if (r.ok) for (const [nome, d] of Object.entries(await r.json())) incluir(nome, d, d.bytes);
+      } catch (e) { console.warn(e); }
+      try {
+        const r = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${GITHUB_FOLDER}`);
+        if (r.ok) for (const f of await r.json()) if (/\.(zip|srt)$/i.test(f.name)) incluir(f.name, {}, f.size);
+      } catch (e) { console.warn(e); }
+      buildFilterPills();
+      const item = LEGENDAS.find(i => "#" + slug(i) === location.hash);
+      if (item) openModal(item);
     }
 
     function setFilter(filterValue) {
@@ -1015,7 +738,7 @@
       if (item.poster && item.poster.trim() !== "") {
         return `<img src="${escapeHtml(item.poster)}" alt="Pôster de ${escapeHtml(item.titulo)}" loading="lazy" class="w-full h-full object-cover" />`;
       }
-      const primarySelo = getCoverSelos(item)[0];
+      const primarySelo = getCoverSelos(item)[0] || "";
       return `
         <div class="poster-fallback w-full h-full flex flex-col justify-end p-4 sm:p-5">
           <div class="relative text-lg sm:text-xl font-black uppercase leading-tight tracking-tight text-white mb-1">
@@ -1054,7 +777,9 @@
 
       if (sortBy === "titulo") {
         list.sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
-      } else if (sortBy === "ano" || sortBy === "recentes") {
+      } else if (sortBy === "recentes") {
+        list.sort((a, b) => (b.adicionado || 0) - (a.adicionado || 0) || b.ano - a.ano);
+      } else if (sortBy === "ano") {
         list.sort((a, b) => b.ano - a.ano);
       } else if (sortBy === "nota") {
         list.sort((a, b) => (parseFloat(b.nota) || 0) - (parseFloat(a.nota) || 0));
@@ -1098,7 +823,7 @@
                     ${posterMarkup(item)}
                   </div>
                   <div class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1 z-10">
-                    ${topSelos
+                    ${topSelos.slice(0,1)
                       .map(
                         (selo) => `
                           <button
@@ -1116,24 +841,10 @@
                   ${classifBadgeMarkup(item.classificacao)}
                 </div>
 
-                <div class="p-3.5 flex flex-col gap-1.5 flex-1">
-                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-cinema-crimsonHover transition-colors truncate">
-                    ${escapeHtml(item.titulo)}
-                  </h3>
-                  <p class="text-xs text-zinc-500">
-                    ${escapeHtml(metaLine)}
-                  </p>
-                  <p class="text-xs text-zinc-400">Direção: ${escapeHtml(item.diretor)}</p>
-                  <p class="text-sm text-zinc-300 leading-relaxed synopsis-card">${escapeHtml(item.sinopse || DEFAULT_AUTO_SYNOPSIS)}</p>
-                  <div class="flex flex-wrap gap-1.5 mt-auto pt-2">
-                    ${item.tags
-                      .slice(0, 3)
-                      .map(
-                        (t) =>
-                          `<span class="text-[11px] text-zinc-300 bg-white/5 border border-cinema-border px-2 py-0.5 rounded">${escapeHtml(t)}</span>`
-                      )
-                      .join("")}
-                  </div>
+                <div class="fita">
+                  <h3>${escapeHtml(item.titulo)}</h3>
+                  <p>${item.ano}${item.duracao ? " · " + escapeHtml(item.duracao) : ""}</p>
+                  <p class="tec">${escapeHtml(item.release)} · ${escapeHtml(item.fps)}</p>
                 </div>
               </article>
             `;
@@ -1197,9 +908,9 @@
       document.getElementById("modalSub").textContent = [
         item.ano,
         item.duracao || null,
-        `Direção: ${item.diretor}`,
+        item.diretor ? `Direção: ${item.diretor}` : null,
         selos.join(" • "),
-        notaFmt ? `Aprovação: ${notaFmt}` : null,
+        notaFmt ? `Nota: ${notaFmt}` : null,
         item.classificacao ? `Classificação: ${item.classificacao}` : null
       ].filter(Boolean).join(" • ");
 
@@ -1231,7 +942,7 @@
           <div class="font-semibold text-zinc-100 mt-0.5">${item.duracao ? escapeHtml(item.duracao) : "—"}</div>
         </div>
         <div>
-          <div class="text-[10px] uppercase tracking-wider text-zinc-500">Aprovação</div>
+          <div class="text-[10px] uppercase tracking-wider text-zinc-500">Nota</div>
           <div class="font-semibold ${notaFmt ? "text-cinema-gold" : "text-zinc-100"} mt-0.5">${notaFmt ? escapeHtml(notaFmt) : "—"}</div>
         </div>
         <div>
@@ -1248,7 +959,7 @@
         </div>
         <div>
           <div class="text-[10px] uppercase tracking-wider text-zinc-500">Status</div>
-          <div class="font-semibold text-emerald-400 mt-0.5">${escapeHtml(item.status)}</div>
+          <div class="font-semibold text-emerald-400 mt-0.5">${escapeHtml(item.status || "—")}</div>
         </div>
       `;
       document.getElementById("modalActions").innerHTML = `
@@ -1260,14 +971,17 @@
         >
           Baixar legenda
         </a>
+        <button type="button" class="text-sm underline text-zinc-300" onclick="navigator.clipboard.writeText(location.href).then(() => showToast('Link copiado'))">Copiar link</button>
       `;
 
+      history.replaceState(null, "", "#" + slug(item));
       modalBackdrop.classList.remove("hidden");
       document.body.classList.add("overflow-hidden");
     }
 
     function closeModal() {
       modalBackdrop.classList.add("hidden");
+      history.replaceState(null, "", location.pathname);
       document.body.classList.remove("overflow-hidden");
     }
 
@@ -1338,7 +1052,7 @@
 
     buildFilterPills();
     render();
-    syncFromGitHub().then(syncMetadata);
+    carregar();
   </script>
 </body>
 </html>

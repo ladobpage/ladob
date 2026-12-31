@@ -1,0 +1,22 @@
+name: Atualizar filmes
+on:
+  push:
+    paths: ["legendas/**", "scripts/gerar.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/gerar.py
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add filmes.json
+          git diff --cached --quiet || (git commit -m "Atualiza filmes.json" && git push)

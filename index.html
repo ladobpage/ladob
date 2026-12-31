@@ -98,6 +98,21 @@
       margin-left: 1px;
     }
 
+    /* Selo de classificação indicativa BR */
+    .classif-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -356,6 +371,35 @@
       Romance: "Romance"
     };
 
+    // Conversão da classificação EUA (MPAA) -> Brasil (DJCTQ)
+    const US_TO_BR_RATING = {
+      "G": "L",
+      "TV-G": "L",
+      "TV-Y": "L",
+      "PG": "10",
+      "TV-PG": "10",
+      "PG-13": "12",
+      "TV-14": "14",
+      "R": "16",
+      "TV-MA": "18",
+      "NC-17": "18",
+      "18": "18",
+      "16": "16",
+      "14": "14",
+      "12": "12",
+      "10": "10",
+      "L": "L"
+    };
+
+    const BR_RATING_COLORS = {
+      "L": "#0c9447",
+      "10": "#0082c8",
+      "12": "#f4c414",
+      "14": "#f37021",
+      "16": "#e30613",
+      "18": "#000000"
+    };
+
     const LEGENDAS = [
       {
         titulo: "Split Rock",
@@ -364,7 +408,8 @@
         duracao: "",
         circuito: "Shudder",
         selos: ["Shudder", "Fantasia", "VOD"],
-        nota: "",
+        nota: "41%",
+        classificacao: "",
         tags: ["Terror", "Tenso", "Sobrenatural"],
         tamanho: "37,78 KB",
         fps: "23.976 fps",
@@ -381,7 +426,8 @@
         duracao: "",
         circuito: "Sitges",
         selos: ["Sitges", "TIFF", "VOD"],
-        nota: "",
+        nota: "64%",
+        classificacao: "",
         tags: ["Terror", "Psicológico", "Perturbador"],
         tamanho: "39,10 KB",
         fps: "23.976 fps",
@@ -394,11 +440,12 @@
       {
         titulo: "Mārama",
         diretor: "Taratoa Stappard",
-        ano: 2026,
+        ano: 2025,
         duracao: "",
         circuito: "Shudder",
         selos: ["Shudder", "Sundance", "Sitges"],
-        nota: "",
+        nota: "62%",
+        classificacao: "",
         tags: ["Folk Horror", "Sombrio", "Atmosférico"],
         tamanho: "26,17 KB",
         fps: "23.976 fps",
@@ -415,7 +462,8 @@
         duracao: "",
         circuito: "SXSW",
         selos: ["SXSW", "Fantasia", "VOD"],
-        nota: "",
+        nota: "58%",
+        classificacao: "",
         tags: ["Terror", "Suspense", "Sombrio"],
         tamanho: "41,67 KB",
         fps: "23.976 fps",
@@ -432,7 +480,8 @@
         duracao: "",
         circuito: "VOD",
         selos: ["VOD", "Sundance"],
-        nota: "",
+        nota: "54%",
+        classificacao: "",
         tags: ["Terror", "Indie", "Psicológico"],
         tamanho: "34,67 KB",
         fps: "23.976 fps",
@@ -449,7 +498,8 @@
         duracao: "",
         circuito: "Cult",
         selos: ["Cult", "Fantasia"],
-        nota: "",
+        nota: "61%",
+        classificacao: "",
         tags: ["J-Horror", "Surreal", "Perturbador"],
         tamanho: "35,46 KB",
         fps: "23.976 fps",
@@ -466,7 +516,8 @@
         duracao: "",
         circuito: "Screambox",
         selos: ["Screambox", "Screamfest", "VOD"],
-        nota: "",
+        nota: "59%",
+        classificacao: "",
         tags: ["Terror", "Sobrenatural", "Perturbador"],
         tamanho: "49,80 KB",
         fps: "23.976 fps",
@@ -483,7 +534,8 @@
         duracao: "",
         circuito: "Screambox",
         selos: ["Screambox", "Screamfest", "VOD"],
-        nota: "",
+        nota: "52%",
+        classificacao: "",
         tags: ["Terror", "Atmosférico", "Sombrio"],
         tamanho: "66,30 KB",
         fps: "23.976 fps",
@@ -501,6 +553,7 @@
         circuito: "VOD",
         selos: ["VOD", "Indie"],
         nota: "36%",
+        classificacao: "",
         tags: ["Terror", "Sobrenatural", "Sombrio"],
         tamanho: "49,08 KB",
         fps: "23.976 fps",
@@ -517,7 +570,8 @@
         duracao: "1h 35min",
         circuito: "VOD",
         selos: ["VOD", "Indie"],
-        nota: "44%",
+        nota: "67%",
+        classificacao: "",
         tags: ["Terror", "Suspense", "Vingança"],
         tamanho: "54,74 KB",
         fps: "23.976 fps",
@@ -526,6 +580,24 @@
         sinopse: "Após um ataque brutal contra sua família, a jovem Lex Bowen (Katherine Evans) decide fazer justiça com as próprias mãos. Movida pela sede de vingança, ela parte à caça do grupo de criminosos liderado por Rand (Chad Rook) e Cosette (Hailey Foss), transformando o que parecia ser um alvo fácil em um pesadelo para os agressores.",
         poster: "",
         arquivo: "legendas/Prank.Night.2026.PT-BR.zip"
+      },
+      {
+        titulo: "Magazine Dreams",
+        diretor: "Elijah Bynum",
+        ano: 2025,
+        duracao: "",
+        circuito: "Sundance",
+        selos: ["Sundance", "VOD"],
+        nota: "70%",
+        classificacao: "",
+        tags: ["Drama psicológico", "Esporte", "Obsessão"],
+        tamanho: "-- KB",
+        fps: "23.976 fps",
+        release: "WEB-DL",
+        status: "Revisada PT-BR",
+        sinopse: "Killian Maddox (Jonathan Majors) é um fisiculturista amador obcecado pelo sonho de se tornar campeão mundial e estampar as capas das principais revistas de fitness. Enquanto divide sua rotina entre os treinos intensos, o trabalho em um supermercado e os cuidados com o avô doente, William Lattimore (Harrison Page), ele tenta se aproximar de Jessie (Haley Bennett), uma funcionária por quem está apaixonado, e conquistar a atenção de seu ídolo, Brad Vanderhorn (Mike O'Hearn). Entretanto, a busca obsessiva pela perfeição física e pelo reconhecimento, agravada pela solidão e pela dificuldade de estabelecer vínculos, o conduz a uma espiral cada vez mais perturbadora de frustração e autodestruição.",
+        poster: "",
+        arquivo: "legendas/Magazine.Dreams.2025.PT-BR.zip"
       }
     ];
 
@@ -583,6 +655,26 @@
           aria-label="Aprovação ${num}%"
         >
           <span>${num}<small>%</small></span>
+        </div>
+      `;
+    }
+
+    // Quadradinho oficial da classificação indicativa BR no canto inferior direito da capa
+    function classifBadgeMarkup(classif) {
+      if (!classif) return "";
+      const key = String(classif).trim().toUpperCase();
+      const br = US_TO_BR_RATING[key] || "";
+      if (!br) return "";
+      const bg = BR_RATING_COLORS[br] || "#52525b";
+      const textColor = br === "12" ? "#000000" : "#ffffff";
+      return `
+        <div
+          class="classif-badge absolute bottom-2.5 right-2.5 z-10"
+          style="background:${bg}; color:${textColor};"
+          title="Classificação indicativa: ${br === 'L' ? 'Livre' : br + ' anos'}"
+          aria-label="Classificação indicativa ${br}"
+        >
+          ${escapeHtml(br)}
         </div>
       `;
     }
@@ -700,6 +792,7 @@
             circuito: "VOD",
             selos: ["VOD", "Indie"],
             nota: "",
+            classificacao: "",
             tags: ["Terror"],
             tamanho: formatBytes(file.size),
             fps: "23.976 fps",
@@ -726,7 +819,7 @@
       }
     }
 
-    // Consulta TMDB — retorna créditos, IDs externos e keywords para montar até 3 tags
+    // Consulta TMDB — retorna créditos, IDs externos, keywords e release_dates (certificação EUA/BR)
     async function fetchTmdbData(item) {
       if (!TMDB_API_KEY) return null;
       const cleanTitle = item.titulo.replace(/\s*\(.*?\)\s*/g, " ").trim();
@@ -747,9 +840,24 @@
       }
       if (!movie) return null;
 
-      const detRes = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?api_key=${TMDB_API_KEY}&language=pt-BR&append_to_response=credits,external_ids,keywords`);
+      const detRes = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?api_key=${TMDB_API_KEY}&language=pt-BR&append_to_response=credits,external_ids,keywords,release_dates`);
       if (!detRes.ok) return null;
       return await detRes.json();
+    }
+
+    function extractTmdbCertification(tmdb) {
+      if (!tmdb || !tmdb.release_dates || !Array.isArray(tmdb.release_dates.results)) return "";
+      const brEntry = tmdb.release_dates.results.find(r => r.iso_3166_1 === "BR");
+      if (brEntry && Array.isArray(brEntry.release_dates)) {
+        const found = brEntry.release_dates.find(d => d.certification && d.certification.trim() !== "");
+        if (found) return found.certification.trim();
+      }
+      const usEntry = tmdb.release_dates.results.find(r => r.iso_3166_1 === "US");
+      if (usEntry && Array.isArray(usEntry.release_dates)) {
+        const found = usEntry.release_dates.find(d => d.certification && d.certification.trim() !== "");
+        if (found) return found.certification.trim();
+      }
+      return "";
     }
 
     // Consulta OMDb (IMDb) — usa primeiro o imdbId exato (se fornecido ou descoberto pelo TMDB)
@@ -770,14 +878,15 @@
       return null;
     }
 
-    // 2. Busca SIMULTÂNEA (TMDB + OMDb/IMDb) cruzando o ID exato do IMDb e completando sinopse + 3 tags
+    // 2. Busca SIMULTÂNEA (TMDB + OMDb/IMDb) cruzando o ID exato do IMDb e completando sinopse + 3 tags + classificação
     async function syncMetadata() {
       let changed = false;
 
       for (const item of LEGENDAS) {
         const needsSynopsis = !item.sinopse || item.sinopse === DEFAULT_AUTO_SYNOPSIS;
         const needsTags = !item.tags || item.tags.length < 3;
-        if (item.duracao && item.nota && item.poster && item.diretor !== "A definir" && !needsSynopsis && !needsTags) continue;
+        const needsClassif = !item.classificacao;
+        if (item.duracao && item.nota && item.poster && item.diretor !== "A definir" && !needsSynopsis && !needsTags && !needsClassif) continue;
 
         try {
           const tmdb = await fetchTmdbData(item).catch(() => null);
@@ -791,6 +900,18 @@
               changed = true;
             } else if (omdb && omdb.Plot && omdb.Plot !== "N/A") {
               item.sinopse = omdb.Plot.trim();
+              changed = true;
+            }
+          }
+
+          // Classificação indicativa (converte EUA -> BR automaticamente)
+          if (needsClassif) {
+            const tmdbCert = extractTmdbCertification(tmdb);
+            if (tmdbCert && US_TO_BR_RATING[tmdbCert.toUpperCase()]) {
+              item.classificacao = US_TO_BR_RATING[tmdbCert.toUpperCase()];
+              changed = true;
+            } else if (omdb && omdb.Rated && omdb.Rated !== "N/A" && US_TO_BR_RATING[omdb.Rated.toUpperCase()]) {
+              item.classificacao = US_TO_BR_RATING[omdb.Rated.toUpperCase()];
               changed = true;
             }
           }
@@ -992,6 +1113,7 @@
                       .join("")}
                   </div>
                   ${ratingBadgeMarkup(item.nota)}
+                  ${classifBadgeMarkup(item.classificacao)}
                 </div>
 
                 <div class="p-3.5 flex flex-col gap-1.5 flex-1">
@@ -1077,7 +1199,8 @@
         item.duracao || null,
         `Direção: ${item.diretor}`,
         selos.join(" • "),
-        notaFmt ? `Aprovação: ${notaFmt}` : null
+        notaFmt ? `Aprovação: ${notaFmt}` : null,
+        item.classificacao ? `Classificação: ${item.classificacao}` : null
       ].filter(Boolean).join(" • ");
 
       document.getElementById("modalSelos").innerHTML = selos
